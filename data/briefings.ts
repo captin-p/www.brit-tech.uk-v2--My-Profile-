@@ -23,28 +23,38 @@ export const briefings: TechBriefing[] = [
   {
     "date": "2026-11-29",
     "title": "Daily Tech Briefing — 29 November 2026",
-    "description": "Five timely developments across cybersecurity, artificial intelligence and IT infrastructure, selected for network engineers, systems administrators, cybersecurity practitioners and SaaS builders.",
-    "takeaway": "Disable Cacti guest access and verify the tested fix, patch any exposed Linux NFS servers, keep AI-assisted code changes behind independent tests and human release gates, and design account recovery and storage around provider failures. Pull optical-network procurement forward for any capacity upgrade.",
+    "description": "Five developments from the past 24 hours across cybersecurity, artificial intelligence and IT infrastructure, selected for network engineers, systems administrators, cybersecurity practitioners and SaaS builders.",
+    "takeaway": "Restrict and patch Cacti, verify Q-Dir/DesktopOK installers by hash and investigate any affected endpoints, harden public sign-up and password-reset flows against AI-assisted discovery, and keep authentication, storage and inference resilient when a provider has a short outage.",
     "stories": [
       {
         "headline": "Cacti merges a fix for the 4HTTP2SHELL command-execution chain",
         "category": "Cybersecurity",
-        "summary": "On 28 November, Cacti maintainers merged a security fix into the 1.2.31 maintenance branch after a public proof of concept demonstrated a pre-authentication command-execution chain when the guest account is enabled. The chain abuses stored graph-display preferences to inject SQL, alter poller configuration and run commands with the poller service account's privileges. The fix should be lab-tested before production rollout; the initial disclosure reported no confirmed in-the-wild exploitation.",
-        "whyItMatters": "Cacti often holds SNMP community strings, device names, topology and monitoring credentials. A compromised monitoring host can expose an unusually useful map of the network and may provide a pivot toward management systems. Disable guest access, restrict the web interface to a trusted admin VLAN or VPN, inspect poller settings and apply the merged fix after testing.",
+        "summary": "Cacti maintainers merged a security fix into the 1.2.31 maintenance branch on 28 November after a public proof of concept demonstrated a pre-authentication command-execution chain when the guest account is enabled. The chain abuses weak validation of guest graph preferences to inject SQL, alter poller configuration and run commands with the poller service account's privileges; that is not automatically root. The project recommends testing the fix in a lab before production rollout. The initial disclosure reported no confirmed in-the-wild exploitation.",
+        "whyItMatters": "Cacti can hold SNMP community strings, device names, topology and monitoring credentials. A compromised monitoring host can reveal an unusually useful map of the network and may provide a pivot toward management systems. Disable guest access, restrict the web interface to a trusted admin VLAN or VPN, inspect poller settings and apply the merged fix after testing.",
         "image": "/images/briefings/2026-11-29/cacti-guest-rce.svg",
         "imageAlt": "Original illustration of a Cacti monitoring server with guest graph preferences isolated from the poller command path and a tested security fix applied.",
-        "sourceLabel": "BleepingComputer, updated 28 November 2026; Cacti security fix PR #9013",
+        "sourceLabel": "BleepingComputer, updated 28 November 2026; Cacti fix PR #9013",
         "sourceUrl": "https://www.bleepingcomputer.com/news/security/unpatched-cacti-zero-day-with-public-poc-gives-remote-code-execution/"
       },
       {
-        "headline": "NFS2ROOT puts exposed Linux NFS servers at risk of kernel-level compromise",
+        "headline": "Official Q-Dir and DesktopOK downloads were tampered with to install a Python RAT",
         "category": "Cybersecurity",
-        "summary": "Fresh coverage on 28 November highlighted CVE-2026-99362, a heap out-of-bounds write in the Linux kernel's in-kernel NFS server (nfsd). A network client can trigger it before authentication with crafted NFSv4.1 or NFSv4.2 requests, potentially crashing the host or enabling code execution. The exposure is limited to systems actually running nfsd with TCP port 2049 reachable; Linux machines that only mount NFS shares are not affected. No exploitation in the wild has been reported. Distribution fixes and backports vary.",
-        "whyItMatters": "Inventory Linux file servers, NAS appliances, hypervisor datastores and Kubernetes storage nodes. Install the kernel update supplied for your distribution and reboot into it. Until patched, restrict TCP/2049 to trusted storage networks or disable the NFS server if it is not required. Check vendor advisories rather than comparing kernel version numbers alone, because distributions backport fixes.",
-        "image": "/images/briefings/2026-11-29/nfs2root-nfs-server.svg",
-        "imageAlt": "Original illustration of a Linux NFS server on TCP port 2049 isolated from untrusted clients while a fixed kernel is installed.",
-        "sourceLabel": "Red Hat CVE-2026-99362 advisory; Debian LTS DLA-4942-1",
-        "sourceUrl": "https://access.redhat.com/security/cve/cve-2026-99362"
+        "summary": "AhnLab researchers and 28 November reporting revealed that the official SoftwareOK download and update path distributed trojanized Q-Dir and DesktopOK installers. The installers still launch the legitimate signed utilities but also download a Python remote-access trojan that can run commands and code, transfer files, capture screenshots and collect host/security-product information. Confirmed affected releases include Q-Dir 12.83.0.0, 12.84.0.0 and 12.85.0.0, and DesktopOK 12.82.0.0 and 12.85.0.0; not every download of those versions was infected, and the distribution window is unknown.",
+        "whyItMatters": "For desktop support and systems administration, a legitimate vendor site and valid application signature are not enough if the distribution path itself is compromised. Compare installer SHA-256 hashes with AhnLab's clean values, remove affected installs, then investigate the scheduled task \\\\UPnp\\\\MicrosoftEdge_dcntel, suspicious Python runtimes under ProgramData and unexpected outbound connections. Reinstalling the utility alone may not remove the RAT.",
+        "image": "/images/briefings/2026-11-29/q-dir-desktopok-supply-chain.svg",
+        "imageAlt": "Original illustration showing a legitimate Windows utility installer carrying a hidden remote-access payload and a separate hash-verification checkpoint.",
+        "sourceLabel": "AhnLab ASEC research; BleepingComputer coverage, 28 November 2026",
+        "sourceUrl": "https://asec.ahnlab.com/en/96827/"
+      },
+      {
+        "headline": "College Board says AI-assisted attackers breached account-registration and financial-aid systems",
+        "category": "Cybersecurity",
+        "summary": "College Board confirmed unauthorized access to systems used for new account registration and CSS Profile financial-aid applications after students reported unexpected password changes. Its preliminary assessment says sophisticated AI tools were involved; the company told BleepingComputer that AI-powered tools were used to find a vulnerability in the professional-account sign-up page. Names and email addresses from registration records were accessed. A separate third-party vendor incident involving submitted financial-aid information is still under investigation, so exposure of tax or financial documents has not been established. College Board temporarily disabled new registrations and CSS Profile access; its test-score and exam-question repositories were not accessed.",
+        "whyItMatters": "This is a practical warning for school-management and other SaaS products with public registration flows. Test sign-up and account-recovery endpoints as hostile interfaces: enforce server-side authorization, rate limits, anti-automation controls, email verification and alerts for unusual password-reset bursts. Keep uploaded financial or identity documents isolated from registration services and review third-party processors' access boundaries.",
+        "image": "/images/briefings/2026-11-29/college-board-ai-signup-breach.svg",
+        "imageAlt": "Original illustration of an AI-assisted attacker probing a public student-registration form while student records and financial documents remain behind separate access controls.",
+        "sourceLabel": "BleepingComputer, 28 November 2026; College Board incident update",
+        "sourceUrl": "https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/"
       },
       {
         "headline": "Google DeepMind says AI-assisted research is accelerating model progress",
@@ -57,24 +67,14 @@ export const briefings: TechBriefing[] = [
         "sourceUrl": "https://www.ft.com/content/f39caa56-dcac-4a01-83d2-64979e5709b1"
       },
       {
-        "headline": "Cloudflare reports short-lived email and R2 service disruptions",
+        "headline": "Cloudflare reports email, R2 storage and Workers AI availability incidents",
         "category": "IT Infrastructure",
-        "summary": "Cloudflare's status history records two separate incidents during the reporting window. On 28 November, Dashboard email delivery was delayed for about two hours, including password-reset and MFA-token messages. Later that day, a subset of R2 requests for buckets in Eastern Europe saw elevated errors for about 45 minutes. Cloudflare marked both incidents resolved; these were scoped provider incidents, not a global email or storage outage.",
-        "whyItMatters": "Password recovery and object storage are production dependencies, even when the application itself is healthy. Offer passkeys or authenticator-based MFA and securely stored backup codes rather than relying on email alone. Make uploads retry-safe and idempotent, monitor provider status independently and maintain an export or recovery path for critical files.",
+        "summary": "Cloudflare's status history records three separate, resolved incidents during the reporting window: Dashboard email delivery was delayed for about two hours on 28 November, including password-reset and MFA-token messages; a subset of R2 requests for buckets in Eastern Europe saw elevated errors for about 45 minutes later that day; and selected Workers AI Deepgram models were unavailable or at risk for roughly 30 minutes early on 29 November. These were scoped provider incidents, not a global email, storage or AI outage.",
+        "whyItMatters": "Production authentication, object storage and speech features can fail independently even when your application is healthy. Offer passkeys or authenticator-based MFA and securely stored backup codes rather than relying on email alone; make object uploads retry-safe and idempotent; and keep a fallback or graceful-degradation path for speech services. Monitor provider status independently of your own endpoints.",
         "image": "/images/briefings/2026-11-29/cloudflare-email-r2.svg",
-        "imageAlt": "Original illustration of email-based account recovery and regional object-storage requests protected by independent fallback and retry paths.",
+        "imageAlt": "Original illustration of email recovery, object storage and AI inference services protected by independent fallback and retry paths.",
         "sourceLabel": "Cloudflare Status history, 28–29 November 2026",
         "sourceUrl": "https://www.cloudflarestatus.com/history?service=Authoritative+DNS"
-      },
-      {
-        "headline": "AI data-centre demand is stretching optical network equipment lead times",
-        "category": "IT Infrastructure",
-        "summary": "Coverage on 28 November highlighted network operator RETN's November 'AI, Connected' report. RETN says optical-networking equipment delivery times have grown from roughly three months to 12–15 months, with some orders taking 18 months or longer, while prices are about 50% higher since the start of 2026. The operator attributes the pressure to telecoms and AI data-centre builders competing for chips and other components. These are RETN's observations, not a universal market price list.",
-        "whyItMatters": "Network upgrades can become the critical path for a data-centre or multi-site project. Forecast 400G/800G optics, coherent pluggables, line cards, DWDM equipment and spares earlier; qualify alternative vendors and plan diverse routes before capacity is urgently needed. Treat supplier lead times as a design constraint, not a final procurement task.",
-        "image": "/images/briefings/2026-11-29/optical-network-lead-times.svg",
-        "imageAlt": "Original illustration showing optical-network equipment supply pressure, longer delivery windows and earlier capacity-planning actions.",
-        "sourceLabel": "RETN 'AI, Connected' report; coverage published 28 November 2026",
-        "sourceUrl": "https://retn.net/news-events/RETN-Launches-AI-Connected"
       }
     ]
   },
