@@ -24,7 +24,7 @@ export const briefings: TechBriefing[] = [
     "date": "2026-11-29",
     "title": "Daily Tech Briefing — 29 November 2026",
     "description": "Five developments from the past 24 hours across cybersecurity, artificial intelligence and IT infrastructure, selected for network engineers, systems administrators, cybersecurity practitioners and SaaS builders.",
-    "takeaway": "Restrict and patch Cacti, verify Q-Dir/DesktopOK installers by hash and investigate affected endpoints, harden public sign-up and password-reset flows against AI-assisted discovery, patch any exposed Linux NFS servers, and keep AI-assisted engineering behind independent evaluation and human release approval.",
+    "takeaway": "Restrict and patch Cacti, verify Q-Dir/DesktopOK installers by hash and investigate affected endpoints, harden public sign-up and password-reset flows against AI-assisted discovery, keep AI-assisted engineering behind independent evaluation and human release approval, and design authentication, storage and inference around provider failures.",
     "stories": [
       {
         "headline": "Cacti merges a fix for the 4HTTP2SHELL command-execution chain",
@@ -57,16 +57,6 @@ export const briefings: TechBriefing[] = [
         "sourceUrl": "https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/"
       },
       {
-        "headline": "NFS2ROOT puts exposed Linux NFS servers at risk of kernel-level compromise",
-        "category": "IT Infrastructure",
-        "summary": "Fresh technical coverage on 28 November highlighted CVE-2026-99362, a heap out-of-bounds write in the Linux kernel's in-kernel NFS server (nfsd). A network client can trigger it before authentication with crafted NFSv4.1 or NFSv4.2 requests, potentially corrupting kernel memory, crashing the host or enabling code execution. Only systems actually running nfsd with TCP port 2049 reachable are exposed; Linux machines that only mount NFS shares are not affected. No exploitation in the wild has been reported, and distribution fixes/backports vary.",
-        "whyItMatters": "Inventory Linux file servers, NAS appliances, hypervisor datastores and Kubernetes storage nodes. Install the kernel update supplied for your distribution and reboot into it. Until patched, restrict TCP/2049 to trusted storage networks or disable the NFS server if it is not required. Check vendor advisories rather than comparing kernel version numbers alone, because distributions backport fixes.",
-        "image": "/images/briefings/2026-11-29/nfs2root-nfs-server.svg",
-        "imageAlt": "Original illustration of a Linux NFS server on TCP port 2049 isolated from untrusted clients while a fixed kernel is installed.",
-        "sourceLabel": "Red Hat CVE-2026-99362 advisory; technical coverage 28 November 2026",
-        "sourceUrl": "https://access.redhat.com/security/cve/cve-2026-99362"
-      },
-      {
         "headline": "Google DeepMind says AI-assisted research is accelerating model progress",
         "category": "Artificial Intelligence",
         "summary": "In a Financial Times interview published on 29 November, Google DeepMind chief Koray Kavukcuoglu credited recent Gemini capability gains partly to AI-assisted research and faster iteration. He described models taking on parts of the research pipeline—testing hypotheses, building and training candidate models, then analysing results—while saying a fully autonomous recursive self-improvement loop remains some way off.",
@@ -75,6 +65,16 @@ export const briefings: TechBriefing[] = [
         "imageAlt": "Original illustration showing AI-assisted model research feeding into independent evaluations, reproducible builds and human-reviewed releases.",
         "sourceLabel": "Financial Times interview, 29 November 2026",
         "sourceUrl": "https://www.ft.com/content/f39caa56-dcac-4a01-83d2-64979e5709b1"
+      },
+      {
+        "headline": "Cloudflare reports short-lived email, R2 storage and Workers AI availability incidents",
+        "category": "IT Infrastructure",
+        "summary": "Cloudflare's status history records three separate, resolved incidents during the reporting window: Dashboard email delivery was delayed for about two hours on 28 November, including password-reset and MFA-token messages; a subset of R2 requests for buckets in Eastern Europe saw elevated errors for about 45 minutes later that day; and selected Workers AI Deepgram models were unavailable or at risk for roughly 30 minutes early on 29 November. These were scoped provider incidents, not a global email, storage or AI outage.",
+        "whyItMatters": "Production authentication, object storage and speech features can fail independently even when your application is healthy. Offer passkeys or authenticator-based MFA and securely stored backup codes rather than relying on email alone; make object uploads retry-safe and idempotent; and keep a fallback or graceful-degradation path for speech services. Monitor provider status independently of your own endpoints.",
+        "image": "/images/briefings/2026-11-29/cloudflare-email-r2.svg",
+        "imageAlt": "Original illustration of email recovery, object storage and AI inference services protected by independent fallback and retry paths.",
+        "sourceLabel": "Cloudflare Status, 28–29 November 2026",
+        "sourceUrl": "https://www.cloudflarestatus.com/history?service=Authoritative+DNS"
       }
     ]
   },
