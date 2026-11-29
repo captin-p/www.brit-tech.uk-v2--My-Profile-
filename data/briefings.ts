@@ -21,6 +21,64 @@ export type TechBriefing = {
 
 export const briefings: TechBriefing[] = [
   {
+    "date": "2026-11-29",
+    "title": "Daily Tech Briefing — 29 November 2026",
+    "description": "Five developments from the past 24 hours across cybersecurity, artificial intelligence and IT infrastructure, selected for network engineers, systems administrators, cybersecurity practitioners and SaaS builders.",
+    "takeaway": "Restrict and patch Cacti, verify Q-Dir/DesktopOK installers by hash and investigate affected endpoints, harden public sign-up and password-reset flows against AI-assisted discovery, keep AI-assisted engineering behind independent evaluation and human release approval, and design authentication, storage and inference around provider failures.",
+    "stories": [
+      {
+        "headline": "Cacti merges a fix for the 4HTTP2SHELL command-execution chain",
+        "category": "Cybersecurity",
+        "summary": "Cacti maintainers merged a security fix into the 1.2.31 maintenance branch on 28 November after a public proof of concept demonstrated a pre-authentication command-execution chain when the guest account is enabled. The chain abuses weak validation of guest graph preferences to inject SQL, alter poller configuration and run commands with the poller service account's privileges; that is not automatically root. The project recommends testing the fix in a lab before production rollout. The initial disclosure reported no confirmed in-the-wild exploitation.",
+        "whyItMatters": "Cacti can hold SNMP community strings, device names, topology and monitoring credentials. A compromised monitoring host can reveal an unusually useful map of the network and may provide a pivot toward management systems. Disable guest access, restrict the web interface to a trusted admin VLAN or VPN, inspect poller settings and apply the merged fix after testing.",
+        "image": "/images/briefings/2026-11-29/cacti-guest-rce.svg",
+        "imageAlt": "Original illustration of a Cacti monitoring server with guest graph preferences isolated from the poller command path and a tested security fix applied.",
+        "sourceLabel": "BleepingComputer, updated 28 November 2026; Cacti fix PR #9013",
+        "sourceUrl": "https://www.bleepingcomputer.com/news/security/unpatched-cacti-zero-day-with-public-poc-gives-remote-code-execution/"
+      },
+      {
+        "headline": "Official Q-Dir and DesktopOK downloads were tampered with to install a Python RAT",
+        "category": "Cybersecurity",
+        "summary": "AhnLab researchers and 28 November reporting revealed that the official SoftwareOK download and update path distributed trojanized Q-Dir and DesktopOK installers. The installers still launch the legitimate signed utilities but also download a Python remote-access trojan that can run commands and code, transfer files, capture screenshots and collect host/security-product information. Confirmed affected releases include Q-Dir 12.83.0.0, 12.84.0.0 and 12.85.0.0, and DesktopOK 12.82.0.0 and 12.85.0.0; not every download of those versions was infected, and the distribution window is unknown.",
+        "whyItMatters": "For desktop support and systems administration, a legitimate vendor site and valid application signature are not enough if the distribution path itself is compromised. Compare installer SHA-256 hashes with AhnLab's clean values, remove affected installs, then investigate the scheduled task \\\\UPnp\\\\MicrosoftEdge_dcntel, suspicious Python runtimes under ProgramData and unexpected outbound connections. Reinstalling the utility alone may not remove the RAT.",
+        "image": "/images/briefings/2026-11-29/q-dir-desktopok-supply-chain.svg",
+        "imageAlt": "Original illustration showing a legitimate Windows utility installer carrying a hidden remote-access payload and a separate hash-verification checkpoint.",
+        "sourceLabel": "AhnLab ASEC research; BleepingComputer coverage, 28 November 2026",
+        "sourceUrl": "https://asec.ahnlab.com/en/96827/"
+      },
+      {
+        "headline": "College Board says AI-assisted attackers breached account-registration and financial-aid systems",
+        "category": "Cybersecurity",
+        "summary": "College Board confirmed unauthorized access to systems used for new account registration and CSS Profile financial-aid applications after students reported unexpected password changes. Its preliminary assessment says sophisticated AI tools were involved; the company told BleepingComputer that AI-powered tools were used to find a vulnerability in the professional-account sign-up page. Names and email addresses from registration records were accessed. A separate third-party vendor incident involving submitted financial-aid information is still under investigation, so exposure of tax or financial documents has not been established. College Board temporarily disabled new registrations and CSS Profile access; its test-score and exam-question repositories were not accessed.",
+        "whyItMatters": "This is a practical warning for school-management and other SaaS products with public registration flows. Test sign-up and account-recovery endpoints as hostile interfaces: enforce server-side authorization, rate limits, anti-automation controls, email verification and alerts for unusual password-reset bursts. Keep uploaded financial or identity documents isolated from registration services and review third-party processors' access boundaries.",
+        "image": "/images/briefings/2026-11-29/college-board-ai-signup-breach.svg",
+        "imageAlt": "Original illustration of an AI-assisted attacker probing a public student-registration form while student records and financial documents remain behind separate access controls.",
+        "sourceLabel": "BleepingComputer, 28 November 2026; College Board incident update",
+        "sourceUrl": "https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/"
+      },
+      {
+        "headline": "Google DeepMind says AI-assisted research is accelerating model progress",
+        "category": "Artificial Intelligence",
+        "summary": "In a Financial Times interview published on 29 November, Google DeepMind chief Koray Kavukcuoglu credited recent Gemini capability gains partly to AI-assisted research and faster iteration. He described models taking on parts of the research pipeline—testing hypotheses, building and training candidate models, then analysing results—while saying a fully autonomous recursive self-improvement loop remains some way off.",
+        "whyItMatters": "AI agents are moving from writing code to assisting with the engineering and research process itself. For SaaS development, use them for test generation, code review and experiment analysis inside isolated environments; keep repository tokens least-privileged, builds reproducible, evaluations independent and production releases subject to human approval.",
+        "image": "/images/briefings/2026-11-29/deepmind-self-improvement.svg",
+        "imageAlt": "Original illustration showing AI-assisted model research feeding into independent evaluations, reproducible builds and human-reviewed releases.",
+        "sourceLabel": "Financial Times interview, 29 November 2026",
+        "sourceUrl": "https://www.ft.com/content/f39caa56-dcac-4a01-83d2-64979e5709b1"
+      },
+      {
+        "headline": "Cloudflare reports short-lived email, R2 storage and Workers AI availability incidents",
+        "category": "IT Infrastructure",
+        "summary": "Cloudflare's status history records three separate, resolved incidents during the reporting window: Dashboard email delivery was delayed for about two hours on 28 November, including password-reset and MFA-token messages; a subset of R2 requests for buckets in Eastern Europe saw elevated errors for about 45 minutes later that day; and selected Workers AI Deepgram models were unavailable or at risk for roughly 30 minutes early on 29 November. These were scoped provider incidents, not a global email, storage or AI outage.",
+        "whyItMatters": "Production authentication, object storage and speech features can fail independently even when your application is healthy. Offer passkeys or authenticator-based MFA and securely stored backup codes rather than relying on email alone; make object uploads retry-safe and idempotent; and keep a fallback or graceful-degradation path for speech services. Monitor provider status independently of your own endpoints.",
+        "image": "/images/briefings/2026-11-29/cloudflare-email-r2.svg",
+        "imageAlt": "Original illustration of email recovery, object storage and AI inference services protected by independent fallback and retry paths.",
+        "sourceLabel": "Cloudflare Status, 28–29 November 2026",
+        "sourceUrl": "https://www.cloudflarestatus.com/history?service=Authoritative+DNS"
+      }
+    ]
+  },
+  {
     date: "2026-11-25",
     title: "Daily Tech Briefing — 25 November 2026",
     description:
