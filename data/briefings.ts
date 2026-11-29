@@ -21,6 +21,64 @@ export type TechBriefing = {
 
 export const briefings: TechBriefing[] = [
   {
+    "date": "2026-11-29",
+    "title": "Daily Tech Briefing — 29 November 2026",
+    "description": "Five timely developments across cybersecurity, artificial intelligence and IT infrastructure, selected for network engineers, systems administrators, cybersecurity practitioners and SaaS builders.",
+    "takeaway": "Disable Cacti guest access and verify the tested fix, patch any exposed Linux NFS servers, keep AI-assisted code changes behind independent tests and human release gates, and design account recovery and storage around provider failures. Pull optical-network procurement forward for any capacity upgrade.",
+    "stories": [
+      {
+        "headline": "Cacti merges a fix for the 4HTTP2SHELL command-execution chain",
+        "category": "Cybersecurity",
+        "summary": "On 28 November, Cacti maintainers merged a security fix into the 1.2.31 maintenance branch after a public proof of concept demonstrated a pre-authentication command-execution chain when the guest account is enabled. The chain abuses stored graph-display preferences to inject SQL, alter poller configuration and run commands with the poller service account's privileges. The fix should be lab-tested before production rollout; the initial disclosure reported no confirmed in-the-wild exploitation.",
+        "whyItMatters": "Cacti often holds SNMP community strings, device names, topology and monitoring credentials. A compromised monitoring host can expose an unusually useful map of the network and may provide a pivot toward management systems. Disable guest access, restrict the web interface to a trusted admin VLAN or VPN, inspect poller settings and apply the merged fix after testing.",
+        "image": "/images/briefings/2026-11-29/cacti-guest-rce.svg",
+        "imageAlt": "Original illustration of a Cacti monitoring server with guest graph preferences isolated from the poller command path and a tested security fix applied.",
+        "sourceLabel": "BleepingComputer, updated 28 November 2026; Cacti security fix PR #9013",
+        "sourceUrl": "https://www.bleepingcomputer.com/news/security/unpatched-cacti-zero-day-with-public-poc-gives-remote-code-execution/"
+      },
+      {
+        "headline": "NFS2ROOT puts exposed Linux NFS servers at risk of kernel-level compromise",
+        "category": "Cybersecurity",
+        "summary": "Fresh coverage on 28 November highlighted CVE-2026-99362, a heap out-of-bounds write in the Linux kernel's in-kernel NFS server (nfsd). A network client can trigger it before authentication with crafted NFSv4.1 or NFSv4.2 requests, potentially crashing the host or enabling code execution. The exposure is limited to systems actually running nfsd with TCP port 2049 reachable; Linux machines that only mount NFS shares are not affected. No exploitation in the wild has been reported. Distribution fixes and backports vary.",
+        "whyItMatters": "Inventory Linux file servers, NAS appliances, hypervisor datastores and Kubernetes storage nodes. Install the kernel update supplied for your distribution and reboot into it. Until patched, restrict TCP/2049 to trusted storage networks or disable the NFS server if it is not required. Check vendor advisories rather than comparing kernel version numbers alone, because distributions backport fixes.",
+        "image": "/images/briefings/2026-11-29/nfs2root-nfs-server.svg",
+        "imageAlt": "Original illustration of a Linux NFS server on TCP port 2049 isolated from untrusted clients while a fixed kernel is installed.",
+        "sourceLabel": "Red Hat CVE-2026-99362 advisory; Debian LTS DLA-4942-1",
+        "sourceUrl": "https://access.redhat.com/security/cve/cve-2026-99362"
+      },
+      {
+        "headline": "Google DeepMind says AI-assisted research is accelerating model progress",
+        "category": "Artificial Intelligence",
+        "summary": "In a Financial Times interview published on 29 November, Google DeepMind chief Koray Kavukcuoglu credited recent Gemini capability gains partly to AI-assisted research and faster iteration. He described models taking on parts of the research pipeline—testing hypotheses, building and training candidate models, then analysing results—while saying a fully autonomous recursive self-improvement loop remains some way off.",
+        "whyItMatters": "AI agents are moving from writing code to assisting with the engineering and research process itself. For SaaS development, use them for test generation, code review and experiment analysis inside isolated environments; keep repository tokens least-privileged, builds reproducible, evaluations independent and production releases subject to human approval.",
+        "image": "/images/briefings/2026-11-29/deepmind-self-improvement.svg",
+        "imageAlt": "Original illustration showing AI-assisted model research feeding into independent evaluations, reproducible builds and human-reviewed releases.",
+        "sourceLabel": "Financial Times interview, 29 November 2026",
+        "sourceUrl": "https://www.ft.com/content/f39caa56-dcac-4a01-83d2-64979e5709b1"
+      },
+      {
+        "headline": "Cloudflare reports short-lived email and R2 service disruptions",
+        "category": "IT Infrastructure",
+        "summary": "Cloudflare's status history records two separate incidents during the reporting window. On 28 November, Dashboard email delivery was delayed for about two hours, including password-reset and MFA-token messages. Later that day, a subset of R2 requests for buckets in Eastern Europe saw elevated errors for about 45 minutes. Cloudflare marked both incidents resolved; these were scoped provider incidents, not a global email or storage outage.",
+        "whyItMatters": "Password recovery and object storage are production dependencies, even when the application itself is healthy. Offer passkeys or authenticator-based MFA and securely stored backup codes rather than relying on email alone. Make uploads retry-safe and idempotent, monitor provider status independently and maintain an export or recovery path for critical files.",
+        "image": "/images/briefings/2026-11-29/cloudflare-email-r2.svg",
+        "imageAlt": "Original illustration of email-based account recovery and regional object-storage requests protected by independent fallback and retry paths.",
+        "sourceLabel": "Cloudflare Status history, 28–29 November 2026",
+        "sourceUrl": "https://www.cloudflarestatus.com/history?service=Authoritative+DNS"
+      },
+      {
+        "headline": "AI data-centre demand is stretching optical network equipment lead times",
+        "category": "IT Infrastructure",
+        "summary": "Coverage on 28 November highlighted network operator RETN's November 'AI, Connected' report. RETN says optical-networking equipment delivery times have grown from roughly three months to 12–15 months, with some orders taking 18 months or longer, while prices are about 50% higher since the start of 2026. The operator attributes the pressure to telecoms and AI data-centre builders competing for chips and other components. These are RETN's observations, not a universal market price list.",
+        "whyItMatters": "Network upgrades can become the critical path for a data-centre or multi-site project. Forecast 400G/800G optics, coherent pluggables, line cards, DWDM equipment and spares earlier; qualify alternative vendors and plan diverse routes before capacity is urgently needed. Treat supplier lead times as a design constraint, not a final procurement task.",
+        "image": "/images/briefings/2026-11-29/optical-network-lead-times.svg",
+        "imageAlt": "Original illustration showing optical-network equipment supply pressure, longer delivery windows and earlier capacity-planning actions.",
+        "sourceLabel": "RETN 'AI, Connected' report; coverage published 28 November 2026",
+        "sourceUrl": "https://retn.net/news-events/RETN-Launches-AI-Connected"
+      }
+    ]
+  },
+  {
     date: "2026-11-25",
     title: "Daily Tech Briefing — 25 November 2026",
     description:
