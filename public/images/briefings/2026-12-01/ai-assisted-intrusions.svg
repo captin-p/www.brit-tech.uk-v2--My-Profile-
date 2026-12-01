@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<title id="title">AI-assisted intrusions move faster</title>
+<desc id="desc">Automated reconnaissance and repeated exploit attempts are stopped by patching, segmentation and centralized monitoring.</desc>
+<defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#173452"/><stop offset="1" stop-color="#07111f"/></linearGradient><filter id="glow1"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="1200" height="675" rx="28" fill="url(#bg1)"/>
+<path d="M80 145H1120" stroke="#35516c" stroke-width="2"/>
+<text x="80" y="94" fill="#fff" font-family="Arial,sans-serif" font-size="40" font-weight="700">AI-assisted intrusions move faster</text>
+<rect x="90" y="205" width="430" height="270" rx="24" fill="#0c2034" stroke="#8b4354" stroke-width="2"/>
+<rect x="680" y="205" width="430" height="270" rx="24" fill="#0c2034" stroke="#267c78" stroke-width="2"/>
+<text x="130" y="255" fill="#ff8793" font-family="Arial,sans-serif" font-size="25" font-weight="700">ATTACK SPEED</text>
+<text x="130" y="315" fill="#e1edf8" font-family="Arial,sans-serif" font-size="25">Automated reconnaissance</text>
+<text x="130" y="360" fill="#e1edf8" font-family="Arial,sans-serif" font-size="25">Known-flaw exploitation</text>
+<text x="130" y="405" fill="#e1edf8" font-family="Arial,sans-serif" font-size="25">Repeated multi-target probes</text>
+<text x="720" y="255" fill="#67e8c7" font-family="Arial,sans-serif" font-size="25" font-weight="700">DEFENSIVE RESPONSE</text>
+<text x="720" y="315" fill="#e1edf8" font-family="Arial,sans-serif" font-size="25">Patch exposed services</text>
+<text x="720" y="360" fill="#e1edf8" font-family="Arial,sans-serif" font-size="25">Segment and restrict access</text>
+<text x="720" y="405" fill="#e1edf8" font-family="Arial,sans-serif" font-size="25">Centralize identity and network logs</text>
+<path d="M530 340H670" stroke="#f87171" stroke-width="8" stroke-linecap="round" filter="url(#glow1)"/>
+<circle cx="600" cy="340" r="42" fill="#102a40" stroke="#67e8c7" stroke-width="6"/>
+<path d="M600 313l20 8v20c0 17-11 27-20 33-9-6-20-16-20-33v-20z" fill="none" stroke="#67e8c7" stroke-width="5"/>
+<path d="M590 340l8 8 14-17" fill="none" stroke="#67e8c7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="80" y="610" fill="#9ab6ce" font-family="Arial,sans-serif" font-size="22" letter-spacing="2">BRIT TECH · 1 DECEMBER 2026</text>
+</svg>

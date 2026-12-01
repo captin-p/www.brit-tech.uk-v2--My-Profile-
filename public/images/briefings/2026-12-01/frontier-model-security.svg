@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<title id="title">Frontier model training paused for stronger safeguards</title>
+<desc id="desc">Frontier-model training is protected by restricted compute, independent evaluation, misuse safeguards and a waiting period.</desc>
+<defs><linearGradient id="bg4" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#243451"/><stop offset="1" stop-color="#07111e"/></linearGradient></defs>
+<rect width="1200" height="675" rx="28" fill="url(#bg4)"/>
+<path d="M80 145H1120" stroke="#40536e" stroke-width="2"/>
+<text x="80" y="94" fill="#fff" font-family="Arial,sans-serif" font-size="40" font-weight="700">Frontier training paused for stronger safeguards</text>
+<rect x="90" y="205" width="430" height="270" rx="24" fill="#0d2034" stroke="#6d6fc1" stroke-width="2"/>
+<rect x="680" y="205" width="430" height="270" rx="24" fill="#0d2034" stroke="#2e927d" stroke-width="2"/>
+<text x="130" y="255" fill="#b7a7ff" font-family="Arial,sans-serif" font-size="25" font-weight="700">SECURITY WORK</text>
+<text x="130" y="315" fill="#e1edf8" font-family="Arial,sans-serif" font-size="25">Protect model weights</text>
+<text x="130" y="360" fill="#e1edf8" font-family="Arial,sans-serif" font-size="25">Improve misuse classifiers</text>
+<text x="130" y="405" fill="#e1edf8" font-family="Arial,sans-serif" font-size="25">Independent alignment reviews</text>
+<text x="720" y="255" fill="#67e8c7" font-family="Arial,sans-serif" font-size="25" font-weight="700">CONTROLLED PACE</text>
+<text x="720" y="315" fill="#e1edf8" font-family="Arial,sans-serif" font-size="25">Restricted compute clusters</text>
+<text x="720" y="360" fill="#e1edf8" font-family="Arial,sans-serif" font-size="25">14-day research waiting period</text>
+<text x="720" y="405" fill="#e1edf8" font-family="Arial,sans-serif" font-size="25">Human release gates</text>
+<path d="M530 340H670" stroke="#a78bfa" stroke-width="8" stroke-linecap="round"/>
+<circle cx="600" cy="340" r="42" fill="#102a40" stroke="#67e8c7" stroke-width="6"/>
+<circle cx="600" cy="340" r="24" fill="none" stroke="#67e8c7" stroke-width="5"/>
+<path d="M600 322v20l14 9" fill="none" stroke="#67e8c7" stroke-width="5" stroke-linecap="round"/>
+<text x="80" y="610" fill="#a6bad0" font-family="Arial,sans-serif" font-size="22" letter-spacing="2">BRIT TECH · 1 DECEMBER 2026</text>
+</svg>

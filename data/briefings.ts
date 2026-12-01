@@ -21,6 +21,64 @@ export type TechBriefing = {
 
 export const briefings: TechBriefing[] = [
   {
+    "date": "2026-12-01",
+    "title": "Daily Tech Briefing — 1 December 2026",
+    "description": "Five important developments from the previous 24 hours across cybersecurity, artificial intelligence and IT infrastructure, selected for network engineers, systems administrators, cybersecurity practitioners and SaaS builders.",
+    "takeaway": "Treat AI-assisted intrusion as a speed problem: reduce exposed services, patch quickly, and centralize logs. Patch KEV-listed HFS and TYPO3 deployments, but do not pause post-quantum migration because of Anthropic's theoretical result. Review model-provider security controls and enable CloudFormation/CDK deployment guardrails in Warn mode before enforcing Fail on high-risk changes.",
+    "stories": [
+      {
+        "headline": "Canada confirms suspected AI-enabled intrusions across government networks",
+        "category": "Cybersecurity",
+        "summary": "On 30 November, the Government of Canada said it had detected unauthorized activity across government networks over several weeks that appeared to involve malicious actors using AI-enabled tools. Global Affairs Canada separately confirmed that its New Export Controls Online (NEXCOL) system had been breached on 25 November. The service was taken offline while containment and security work took place, restored on 28 November, and affected users are being contacted. Canada's Cyber Centre says automated and AI-enabled tools can link and repeat familiar attack stages, giving defenders less time to respond; it has not described these incidents as fully autonomous attacks.",
+        "whyItMatters": "This is directly relevant to network defence and SaaS operations because the time between exposure, exploitation and privileged access is shrinking. Inventory internet-facing services, patch quickly, enforce phishing-resistant MFA, restrict service-principal permissions, segment management networks and centralize application, identity, DNS and firewall logs outside the systems they protect. Watch for bursts of failed requests followed by success, new OAuth grants or secrets, unusual API reads and unexpected outbound traffic.",
+        "image": "/images/briefings/2026-12-01/ai-assisted-intrusions.svg",
+        "imageAlt": "Original illustration showing automated reconnaissance and repeated exploit attempts being stopped by patching, network segmentation and centralized monitoring.",
+        "sourceLabel": "Government of Canada statement, 30 November 2026; Canadian Centre for Cyber Security guidance",
+        "sourceUrl": "https://www.canada.ca/en/treasury-board-secretariat/news/2026/11/statement-from-the-office-of-the-chief-information-officer-of-the-government-of-canada-on-cyber-threat-activity.html"
+      },
+      {
+        "headline": "CISA adds actively exploited Rejetto HFS and TYPO3 flaws to its KEV catalogue",
+        "category": "Cybersecurity",
+        "summary": "On 30 November, CISA added CVE-2026-61500 in Rejetto HTTP File Server and CVE-2026-125160 in TYPO3 CMS to its Known Exploited Vulnerabilities catalogue. HFS versions 3.0.0 through 3.2.0 use a predictable session-signing key that can let an unauthenticated remote attacker forge an administrator cookie and reach code execution; the vendor fix is HFS 3.2.1. TYPO3's form-upload flaw can disclose upload paths and expose uploaded files; the vendor says it is actively exploited and provides fixed releases for supported branches. CISA's 3 December and 14 December remediation dates apply to U.S. federal civilian agencies, not every organization.",
+        "whyItMatters": "Check asset inventories for self-hosted HFS and TYPO3, especially internet-facing file-transfer or CMS servers. Upgrade HFS to 3.2.1 or later and TYPO3 to the fixed release for its branch. For TYPO3, also verify restrictive Content-Security-Policy headers on upload folders, particularly when using nginx or another server where TYPO3's Apache .htaccess does not apply. After patching, review logs and credentials for evidence of earlier compromise rather than treating the update as proof of containment.",
+        "image": "/images/briefings/2026-12-01/kev-hfs-typo3.svg",
+        "imageAlt": "Original illustration of Rejetto HFS and TYPO3 servers moving from exposed vulnerable states to patched versions and verified forensic checks.",
+        "sourceLabel": "CISA KEV update, 30 November 2026",
+        "sourceUrl": "https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+      },
+      {
+        "headline": "Anthropic's AI-assisted research challenges long-term assumptions behind some post-quantum cryptography",
+        "category": "Artificial Intelligence",
+        "summary": "Anthropic published four theoretical papers on lattice cryptography on 30 November, reporting that unreleased Claude research models helped discover a quantum algorithm for certain structured-lattice problems related to the mathematics behind NIST's ML-KEM and ML-DSA standards. Anthropic and the independent Cryptography Incident Review Group say the result is not a practical attack on today's parameter sets: it requires extraordinary quantum resources and is an asymptotic improvement, not a working break of deployed encryption. The reviewers explicitly recommend continuing the post-quantum transition.",
+        "whyItMatters": "For VPNs, TLS, identity systems, backups and long-lived encrypted records, this is a reason to design for cryptographic agility—not to roll back post-quantum work. Inventory where ML-KEM and ML-DSA are used, prefer the strongest supported security level, consider hybrid key establishment during transition, and avoid hard-coding one algorithm into protocols or stored data formats. RSA and today's deployed encryption have not been broken by this result.",
+        "image": "/images/briefings/2026-12-01/post-quantum-lattice-research.svg",
+        "imageAlt": "Original illustration contrasting theoretical lattice-cryptography research with current post-quantum systems protected by hybrid designs and replaceable algorithms.",
+        "sourceLabel": "Cryptography Incident Review Group independent assessment, 30 November 2026",
+        "sourceUrl": "https://cirg.org/statements/1/"
+      },
+      {
+        "headline": "Anthropic delays its next frontier-model training run to strengthen security and alignment",
+        "category": "Artificial Intelligence",
+        "summary": "In a 30 November essay, Anthropic CEO Dario Amodei said the company delayed pretraining its next generation of models by at least six weeks, from November to January, to raise its standards for alignment and protection of model weights. Anthropic also described an experimental 14-day waiting period before a newly trained frontier model can be used for capability research on its successor, paused some releases while improving misuse classifiers, and said it had found and fixed more than 18,000 internal security issues. Amodei said the delay was proactive, not a response to a known security incident.",
+        "whyItMatters": "The security of model weights, training environments and agent permissions is becoming a core infrastructure concern. When building AI-enabled SaaS features, pin model versions, run your own evaluations, keep a provider fallback, restrict agent tools and credentials, and avoid making production workflows depend on an unannounced model capability. The broader lesson is to treat AI providers like critical infrastructure suppliers and assess their security controls, change notices and continuity plans.",
+        "image": "/images/briefings/2026-12-01/frontier-model-security.svg",
+        "imageAlt": "Original illustration of frontier-model training behind restricted compute, independent evaluation, a security gate and a 14-day research waiting period.",
+        "sourceLabel": "Dario Amodei, We Must Pace the Frontier, Part 2, November 2026",
+        "sourceUrl": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
+      },
+      {
+        "headline": "AWS adds 88 proactive CloudFormation and CDK controls to prevent risky deployments",
+        "category": "IT Infrastructure",
+        "summary": "AWS announced on 30 November that CloudFormation and AWS CDK now support 88 additional AWS-managed proactive controls for data protection and business continuity. They check whether resources are still in use before a change proceeds; for example, a proposed deletion of a DynamoDB table still receiving traffic can generate a finding. The controls default to Warn mode for data-protection checks, while Fail mode blocks the deployment before resource changes. They also cover deployments made through AWS SAM, can be distributed across accounts and Regions with StackSets, and are available at no additional charge in supported CloudFormation Regions outside AWS China Regions.",
+        "whyItMatters": "These guardrails can catch destructive infrastructure-as-code changes before they affect production databases or services. Start in Warn mode to discover existing exceptions, route findings into CI/CD review, then move high-risk controls to Fail mode once false positives are understood. Apply consistent settings across accounts and Regions, and keep database backups and rollback plans: a preventive hook complements rather than replaces recovery.",
+        "image": "/images/briefings/2026-12-01/cloudformation-proactive-controls.svg",
+        "imageAlt": "Original illustration of a CloudFormation and CDK deployment passing through Warn and Fail policy checks before reaching production infrastructure.",
+        "sourceLabel": "AWS What's New, 30 November 2026",
+        "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/11/cloudformation-cdk-proactive-controls/"
+      }
+    ]
+  },
+  {
     date: "2026-11-25",
     title: "Daily Tech Briefing — 25 November 2026",
     description:
