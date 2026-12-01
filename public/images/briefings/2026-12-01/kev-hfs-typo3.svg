@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<title id="title">Actively exploited HFS and TYPO3 vulnerabilities</title>
+<desc id="desc">Rejetto HFS and TYPO3 servers move from exposed vulnerable states to patched releases and forensic verification.</desc>
+<defs><linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#26334c"/><stop offset="1" stop-color="#08121f"/></linearGradient><filter id="glow2"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="1200" height="675" rx="28" fill="url(#bg2)"/>
+<path d="M80 145H1120" stroke="#42536d" stroke-width="2"/>
+<text x="80" y="94" fill="#fff" font-family="Arial,sans-serif" font-size="40" font-weight="700">Patch actively exploited file-server and CMS flaws</text>
+<rect x="90" y="205" width="430" height="270" rx="24" fill="#0d2034" stroke="#b45353" stroke-width="2"/>
+<rect x="680" y="205" width="430" height="270" rx="24" fill="#0d2034" stroke="#2e927d" stroke-width="2"/>
+<text x="130" y="255" fill="#ff9a9a" font-family="Arial,sans-serif" font-size="25" font-weight="700">EXPOSED SYSTEMS</text>
+<text x="130" y="315" fill="#e1edf8" font-family="Arial,sans-serif" font-size="25">HFS predictable session key</text>
+<text x="130" y="360" fill="#e1edf8" font-family="Arial,sans-serif" font-size="25">Forged administrator cookie</text>
+<text x="130" y="405" fill="#e1edf8" font-family="Arial,sans-serif" font-size="25">TYPO3 upload-path disclosure</text>
+<text x="720" y="255" fill="#67e8c7" font-family="Arial,sans-serif" font-size="25" font-weight="700">PATCH + VERIFY</text>
+<text x="720" y="315" fill="#e1edf8" font-family="Arial,sans-serif" font-size="25">HFS 3.2.1 or later</text>
+<text x="720" y="360" fill="#e1edf8" font-family="Arial,sans-serif" font-size="25">Fixed TYPO3 branch release</text>
+<text x="720" y="405" fill="#e1edf8" font-family="Arial,sans-serif" font-size="25">CSP, logs and compromise checks</text>
+<path d="M530 340H670" stroke="#f87171" stroke-width="8" stroke-linecap="round" filter="url(#glow2)"/>
+<circle cx="600" cy="340" r="42" fill="#102a40" stroke="#67e8c7" stroke-width="6"/>
+<path d="M600 313l20 8v20c0 17-11 27-20 33-9-6-20-16-20-33v-20z" fill="none" stroke="#67e8c7" stroke-width="5"/>
+<path d="M590 340l8 8 14-17" fill="none" stroke="#67e8c7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="80" y="610" fill="#a6bad0" font-family="Arial,sans-serif" font-size="22" letter-spacing="2">BRIT TECH · 1 DECEMBER 2026</text>
+</svg>
