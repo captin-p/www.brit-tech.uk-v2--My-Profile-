@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<title id="title">EDK II PXE pre-boot firmware vulnerability</title>
+<desc id="desc">A PXE-booting server receives malformed ICMP error traffic before the operating system starts; isolated provisioning networks and OEM firmware updates reduce exposure.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#10182c"/><stop offset="1" stop-color="#06111f"/></linearGradient></defs>
+<rect width="1200" height="675" rx="28" fill="url(#bg)"/>
+<text x="72" y="88" fill="#fff" font-family="Arial,sans-serif" font-size="40" font-weight="700">The attack can happen before the OS loads</text>
+<text x="74" y="132" fill="#c4b5fd" font-family="Arial,sans-serif" font-size="21">EDK II PXE driver · CVE-2026-97631</text>
+<rect x="80" y="210" width="300" height="260" rx="22" fill="#15243a" stroke="#a78bfa" stroke-width="3"/>
+<text x="115" y="260" fill="#ddd6fe" font-family="Arial,sans-serif" font-size="22" font-weight="700">PROVISIONING NETWORK</text>
+<g fill="#243d5b" stroke="#7dd3fc" stroke-width="2"><rect x="120" y="300" width="80" height="62" rx="10"/><rect x="245" y="300" width="80" height="62" rx="10"/></g>
+<g stroke="#7dd3fc" stroke-width="4"><path d="M200 331H245"/><path d="M162 362V400H285V362"/></g>
+<text x="115" y="435" fill="#cbd5e1" font-family="Arial,sans-serif" font-size="18">PXE / network boot</text>
+<path d="M400 340H520" stroke="#fb7185" stroke-width="8" stroke-linecap="round"/>
+<path d="M500 318L528 340L500 362" fill="none" stroke="#fb7185" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="550" y="210" width="285" height="260" rx="22" fill="#271b2c" stroke="#fb7185" stroke-width="3"/>
+<text x="590" y="260" fill="#fecdd3" font-family="Arial,sans-serif" font-size="22" font-weight="700">UEFI FIRMWARE</text>
+<rect x="590" y="300" width="205" height="55" rx="10" fill="#442338"/>
+<text x="612" y="335" fill="#fff" font-family="monospace" font-size="20">PXE / ICMP</text>
+<path d="M620 390L655 425L770 390" fill="none" stroke="#fb7185" stroke-width="6" stroke-linecap="round"/>
+<text x="590" y="452" fill="#fecdd3" font-family="Arial,sans-serif" font-size="17">Memory corruption</text>
+<path d="M850 340H925" stroke="#6ee7b7" stroke-width="8" stroke-linecap="round"/>
+<path d="M905 318L933 340L905 362" fill="none" stroke="#6ee7b7" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="950" y="210" width="175" height="260" rx="22" fill="#102b2b" stroke="#34d399" stroke-width="3"/>
+<circle cx="1037" cy="292" r="32" fill="#064e3b"/>
+<path d="M1020 292L1032 304L1056 278" fill="none" stroke="#a7f3d0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="978" y="365" fill="#a7f3d0" font-family="Arial,sans-serif" font-size="18" font-weight="700">MITIGATE</text>
+<text x="978" y="399" fill="#d1fae5" font-family="Arial,sans-serif" font-size="16">Isolate PXE</text>
+<text x="978" y="427" fill="#d1fae5" font-family="Arial,sans-serif" font-size="16">Update BIOS</text>
+<rect x="80" y="520" width="1045" height="65" rx="16" fill="#111f33" stroke="#334155"/>
+<text x="112" y="560" fill="#e2e8f0" font-family="Arial,sans-serif" font-size="21">Track OEM firmware updates; disable network boot where it is not required.</text>
+<text x="72" y="635" fill="#94a3b8" font-family="Arial,sans-serif" font-size="18" letter-spacing="2">BRIT TECH · 2 DECEMBER 2026</text>
+</svg>
