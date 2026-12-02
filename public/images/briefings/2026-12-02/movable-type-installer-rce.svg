@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<title id="title">Movable Type installer command-injection risk</title>
+<desc id="desc">A crafted request reaches a legacy installation endpoint, while a patched web server blocks command execution and the unused installer is removed.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#24111b"/><stop offset="1" stop-color="#071525"/></linearGradient><linearGradient id="red" x2="1"><stop stop-color="#fb7185"/><stop offset="1" stop-color="#f97316"/></linearGradient></defs>
+<rect width="1200" height="675" rx="28" fill="url(#bg)"/>
+<text x="72" y="88" fill="#fff" font-family="Arial,sans-serif" font-size="39" font-weight="700">Installer endpoint: a forgotten attack surface</text>
+<text x="74" y="132" fill="#fda4af" font-family="Arial,sans-serif" font-size="21">CVE-2026-125615 · Movable Type</text>
+<rect x="80" y="205" width="290" height="250" rx="22" fill="#172338" stroke="#fb7185" stroke-width="3"/>
+<text x="112" y="255" fill="#fecdd3" font-family="Arial,sans-serif" font-size="22" font-weight="700">UNTRUSTED REQUEST</text>
+<rect x="112" y="286" width="226" height="54" rx="10" fill="#3a1b2a"/>
+<text x="132" y="321" fill="#fff" font-family="monospace" font-size="20">POST /mt-wizard.cgi</text>
+<path d="M112 368H338" stroke="#fb7185" stroke-width="3" stroke-dasharray="10 10"/>
+<text x="112" y="408" fill="#fda4af" font-family="Arial,sans-serif" font-size="18">Malformed input</text>
+<path d="M390 330H515" stroke="url(#red)" stroke-width="9" stroke-linecap="round"/>
+<path d="M494 310L520 330L494 350" fill="none" stroke="#fb7185" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="540" y="205" width="280" height="250" rx="22" fill="#1b2332" stroke="#f97316" stroke-width="3"/>
+<text x="570" y="255" fill="#fed7aa" font-family="Arial,sans-serif" font-size="22" font-weight="700">WEB SERVER</text>
+<rect x="570" y="286" width="220" height="56" rx="10" fill="#3c2630"/>
+<text x="590" y="322" fill="#fff" font-family="monospace" font-size="20">OS command path</text>
+<text x="570" y="390" fill="#fecaca" font-family="Arial,sans-serif" font-size="19">Unpatched: risk of RCE</text>
+<path d="M840 330H930" stroke="#6ee7b7" stroke-width="8" stroke-linecap="round"/>
+<path d="M910 310L936 330L910 350" fill="none" stroke="#6ee7b7" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="950" y="205" width="175" height="250" rx="22" fill="#102b2b" stroke="#34d399" stroke-width="3"/>
+<circle cx="1038" cy="285" r="35" fill="#064e3b"/>
+<path d="M1020 285L1033 299L1059 268" fill="none" stroke="#a7f3d0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="975" y="360" fill="#a7f3d0" font-family="Arial,sans-serif" font-size="20" font-weight="700">PATCH</text>
+<text x="975" y="394" fill="#d1fae5" font-family="Arial,sans-serif" font-size="17">Remove wizard</text>
+<text x="975" y="422" fill="#d1fae5" font-family="Arial,sans-serif" font-size="17">Check logs</text>
+<rect x="80" y="510" width="1045" height="72" rx="16" fill="#101e30" stroke="#34465c"/>
+<text x="112" y="554" fill="#e2e8f0" font-family="Arial,sans-serif" font-size="22">Upgrade to a fixed release; if delayed, remove mt-wizard.cgi immediately.</text>
+<text x="72" y="635" fill="#94a3b8" font-family="Arial,sans-serif" font-size="18" letter-spacing="2">BRIT TECH · 2 DECEMBER 2026</text>
+</svg>
