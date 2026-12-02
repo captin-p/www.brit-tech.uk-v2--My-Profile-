@@ -20,6 +20,64 @@ export type TechBriefing = {
 };
 
 export const briefings: TechBriefing[] = [
+{
+  "date": "2026-12-02",
+  "title": "Daily Tech Briefing — 2 December 2026",
+  "description": "Five developments from 1–2 December 2026 across cybersecurity, AI and IT infrastructure, selected for network engineers, systems administrators and SaaS builders.",
+  "takeaway": "Patch exposed Movable Type installations immediately, apply CISA's faster-intrusion guidance to public services and APIs, and inventory PXE-enabled firmware. For AI agents, benchmark Amazon Ergo on real tasks but enforce permissions outside the model. Make R2 writes retry-safe and watch regional provider status separately from application health.",
+  "stories": [
+    {
+      "headline": "Movable Type fixes an actively exploited installer command-injection flaw",
+      "category": "Cybersecurity",
+      "summary": "On 1 December, Six Apart released fixes for CVE-2026-125615 in the Movable Type installation wizard. A crafted or malformed request to mt-wizard.cgi can execute arbitrary operating-system commands. JPCERT/CC says exploitation has been observed; unpatched Movable Type versions from 3.3 onward are affected. Fixed releases include 9.3.2, 9.0.12 and 8.8.8. If an upgrade cannot be applied immediately, the vendor says to remove mt-wizard.cgi, although upgrading remains the recommended fix.",
+      "whyItMatters": "Legacy installer scripts are easy to leave exposed on older web hosts. Inventory old CMS deployments, remove installation endpoints after setup, run web services with least privilege and search web/proxy logs for unexpected mt-wizard.cgi requests. If command execution is suspected, preserve evidence, rebuild from a known-good release and rotate database credentials and other secrets stored on the host.",
+      "image": "/images/briefings/2026-12-02/movable-type-installer-rce.svg",
+      "imageAlt": "Illustration of a crafted request reaching the Movable Type installer endpoint and a patched web server blocking command execution.",
+      "sourceLabel": "JPCERT/CC security alert, 1 December 2026",
+      "sourceUrl": "https://www.jpcert.or.jp/english/at/2026/at260036.html"
+    },
+    {
+      "headline": "CISA warns that agentic offensive frameworks are accelerating real intrusions",
+      "category": "Cybersecurity",
+      "summary": "In an alert released on 30 November and covered on 1 December, CISA said it had observed and responded to numerous incidents involving agentic offensive frameworks across US federal agencies, state and local government, and critical-infrastructure organisations. It names ARTEX, Cairn, PentAGI, HexStrike and Cyber Strike AI. CISA's point is that these tools do not create new attack techniques; they let attackers run familiar reconnaissance and exploitation steps faster and at greater scale.",
+      "whyItMatters": "For network and systems teams, the defensive response is operational discipline at higher speed: reduce internet exposure, patch high-risk systems, use phishing-resistant MFA, apply least privilege and segment networks. Centralise logs outside the systems being monitored and hunt for high-volume bursts, broad endpoint/parameter probing, unusual outbound traffic and security tools being disabled. SaaS APIs and forgotten subdomains deserve the same exposure review as infrastructure appliances.",
+      "image": "/images/briefings/2026-12-02/agentic-offensive-frameworks.svg",
+      "imageAlt": "Illustration of AI agents probing public services while MFA, network segmentation and off-host monitoring contain the attack.",
+      "sourceLabel": "CISA alert, 30 November 2026",
+      "sourceUrl": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks"
+    },
+    {
+      "headline": "AI-assisted research exposes an 18-year-old EDK II PXE pre-boot vulnerability",
+      "category": "Cybersecurity",
+      "summary": "Anthropic's 30 November technical account describes how an internal research model found CVE-2026-97631 in the EDK II UEFI network-boot driver; Google's firmware team found the same flaw independently. During IPv4 or IPv6 PXE boot, malformed ICMP error messages can trigger an out-of-bounds write in firmware before the operating system loads. A reachable unauthenticated attacker can reliably disrupt boot and may achieve code execution depending on the target firmware build. The reference-code fix was merged upstream on 15 October, but server and device vendors must still deliver model-specific BIOS/UEFI updates.",
+      "whyItMatters": "PXE is common in server imaging and endpoint provisioning, so the provisioning VLAN is a high-trust network. Inventory physical servers and OVMF/QEMU guests that network-boot, isolate provisioning services, disable PXE where it is unnecessary and track OEM firmware advisories. Filtering malformed ICMP errors can reduce exposure, but do not block all ICMP because that can break Path MTU Discovery.",
+      "image": "/images/briefings/2026-12-02/edk2-pxe-preboot.svg",
+      "imageAlt": "Illustration of a PXE-booting server receiving malformed ICMP traffic before the operating system starts.",
+      "sourceLabel": "Anthropic Frontier Red Team research, 30 November 2026",
+      "sourceUrl": "https://www.anthropic.com/research/server-firmware-vulnerability"
+    },
+    {
+      "headline": "AWS launches open-weight Amazon Ergo and new controls for enterprise agents",
+      "category": "Artificial Intelligence",
+      "summary": "At re:Invent on 1 December, AWS made Amazon Ergo generally available on Bedrock and released its model weights for self-hosting. The model targets software engineering and agentic workflows; AWS reports more than 400 output tokens per second and pricing of $1 per million input tokens and $3 per million output tokens. AWS also announced Greenlight to define and enforce what agents may do, plus Bedrock Gateway in limited preview for identity-based model access and budgets. These performance and cost figures are vendor claims, not independent benchmark results.",
+      "whyItMatters": "Ergo is worth benchmarking against your own coding, debugging and SaaS maintenance tasks, comparing cost per successfully completed task rather than tokens per second alone. Open weights create a self-hosting option, while Greenlight and Gateway reinforce a useful architecture: enforce tool permissions, budgets and approvals outside the model; use dedicated agent identities; and retain independent audit logs and a kill switch.",
+      "image": "/images/briefings/2026-12-02/amazon-ergo-agent-governance.svg",
+      "imageAlt": "Illustration of an open-weight coding model passing through identity, permission, budget and audit controls before reaching enterprise tools.",
+      "sourceLabel": "AWS News Blog, 1 December 2026",
+      "sourceUrl": "https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/"
+    },
+    {
+      "headline": "Cloudflare resolves R2 write errors while investigating a separate Istanbul network issue",
+      "category": "IT Infrastructure",
+      "summary": "Cloudflare's status page records two separate regional incidents. R2 uploads to buckets in Eastern North America saw slower writes and HTTP 500/503 errors from 23:54 UTC on 1 December until the incident was resolved at 02:14 UTC on 2 December; the provider said retrying failed writes was likely to succeed. Separately, Cloudflare began investigating network-performance problems in Istanbul at 06:52 UTC on 2 December and said at 07:18 UTC that it had identified the issue and was implementing a fix. The Istanbul issue was still open at the briefing cutoff.",
+      "whyItMatters": "For SaaS document and object-storage workflows, make uploads retry-safe with exponential backoff, idempotency and multipart-upload resumption; queue writes during regional degradation rather than losing user work. Monitor provider status alongside your own synthetic checks, and distinguish a regional edge/network problem from an application or origin failure before initiating a broad rollback.",
+      "image": "/images/briefings/2026-12-02/cloudflare-r2-incident.svg",
+      "imageAlt": "Illustration of SaaS object uploads encountering temporary R2 server errors before recovery, with regional network monitoring.",
+      "sourceLabel": "Cloudflare official incident history, 2 December 2026",
+      "sourceUrl": "https://www.cloudflarestatus.com/history"
+    }
+  ]
+},
   {
     date: "2026-11-25",
     title: "Daily Tech Briefing — 25 November 2026",
