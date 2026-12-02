@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<title id="title">Cloudflare R2 upload incident and regional network monitoring</title>
+<desc id="desc">Object uploads in Eastern North America return temporary server errors before recovery, while regional network telemetry continues to be monitored.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0a1c30"/><stop offset="1" stop-color="#101a2d"/></linearGradient></defs>
+<rect width="1200" height="675" rx="28" fill="url(#bg)"/>
+<text x="72" y="88" fill="#fff" font-family="Arial,sans-serif" font-size="40" font-weight="700">Cloud storage is a write path, not just a bucket</text>
+<text x="74" y="132" fill="#7dd3fc" font-family="Arial,sans-serif" font-size="21">Cloudflare R2 · 1–2 December 2026</text>
+<rect x="90" y="220" width="290" height="235" rx="22" fill="#132c46" stroke="#38bdf8" stroke-width="3"/>
+<text x="130" y="270" fill="#bae6fd" font-family="Arial,sans-serif" font-size="24" font-weight="700">SAAS APPLICATION</text>
+<g fill="#1d4263"><rect x="130" y="300" width="210" height="42" rx="9"/><rect x="130" y="356" width="210" height="42" rx="9"/></g>
+<text x="154" y="328" fill="#e0f2fe" font-family="Arial,sans-serif" font-size="18">PutObject</text>
+<text x="154" y="384" fill="#e0f2fe" font-family="Arial,sans-serif" font-size="18">UploadPart</text>
+<path d="M395 338H505" stroke="#fb7185" stroke-width="8" stroke-linecap="round"/>
+<path d="M485 316L513 338L485 360" fill="none" stroke="#fb7185" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="535" y="220" width="275" height="235" rx="22" fill="#302238" stroke="#fb7185" stroke-width="3"/>
+<text x="575" y="270" fill="#fecdd3" font-family="Arial,sans-serif" font-size="24" font-weight="700">R2 REGION</text>
+<circle cx="672" cy="338" r="46" fill="#4c1d36"/>
+<text x="645" y="352" fill="#fff" font-family="Arial,sans-serif" font-size="31" font-weight="700">5xx</text>
+<text x="575" y="420" fill="#fecdd3" font-family="Arial,sans-serif" font-size="18">HTTP 500 / 503</text>
+<path d="M825 338H925" stroke="#6ee7b7" stroke-width="8" stroke-linecap="round"/>
+<path d="M905 316L933 338L905 360" fill="none" stroke="#6ee7b7" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="950" y="220" width="175" height="235" rx="22" fill="#102b2b" stroke="#34d399" stroke-width="3"/>
+<circle cx="1037" cy="305" r="34" fill="#064e3b"/>
+<path d="M1019 305L1032 319L1057 288" fill="none" stroke="#a7f3d0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="982" y="375" fill="#a7f3d0" font-family="Arial,sans-serif" font-size="21" font-weight="700">RETRY SAFE</text>
+<text x="980" y="410" fill="#d1fae5" font-family="Arial,sans-serif" font-size="17">Idempotent</text>
+<text x="980" y="435" fill="#d1fae5" font-family="Arial,sans-serif" font-size="17">Backoff</text>
+<rect x="90" y="500" width="1035" height="76" rx="16" fill="#11243a" stroke="#334155"/>
+<text x="125" y="545" fill="#e2e8f0" font-family="Arial,sans-serif" font-size="21">R2 write errors resolved at 02:14 UTC; Istanbul network issue still under investigation at 07:18 UTC.</text>
+<text x="72" y="635" fill="#94a3b8" font-family="Arial,sans-serif" font-size="18" letter-spacing="2">BRIT TECH · 2 DECEMBER 2026</text>
+</svg>
