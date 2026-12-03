@@ -6,7 +6,7 @@ import { briefings } from "@/data/briefings";
 
 export const dynamic = "force-static";
 
-const lastModified = new Date("2026-04-16");
+const lastModified = new Date("2026-12-03");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
@@ -48,7 +48,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${siteUrl}/briefings`,
-      lastModified: new Date("2026-11-25"),
+      lastModified: new Date("2026-12-03"),
       changeFrequency: "daily",
       priority: 0.9,
     },
