@@ -4255,6 +4255,65 @@ export const briefings: TechBriefing[] = [
       },
     ],
   },
+  {
+    date: "2026-12-03",
+    title: "Daily Tech Briefing — 3 December 2026",
+    description: "Five important developments in cybersecurity, artificial intelligence and IT infrastructure, selected for network engineers, systems administrators and SaaS builders.",
+    takeaway: "Shorten the distance between detection and containment, protect management planes and agent credentials, and begin cryptographic inventory now rather than waiting for quantum-capable attacks.",
+    stories: [
+      {
+        headline: "NSA urges an accelerated transition to post-quantum cryptography",
+        category: "Cybersecurity",
+        summary: "On 2 December, the NSA advised National Security Systems owners, operators and vendors to accelerate post-quantum cryptography (PQC). It says recent discoveries disclosed by frontier AI companies affect the security of some cryptographic systems in use, while government statements clarify that there is no immediate or widespread break of deployed encryption. The NSA specifically calls for inventories of public-key algorithms, signatures, firmware validation and hardware roots of trust, plus plans for cryptographic agility and equipment replacement where necessary.",
+        whyItMatters: "VPNs, TLS, certificates, device firmware and long-lived encrypted backups all depend on cryptography that may be difficult to replace later. Start an inventory of algorithms and certificate lifetimes, ask vendors about CNSA 2.0/PQC roadmaps, and make sure network appliances can receive future firmware-signing updates. Do not interpret this as evidence that current TLS or RSA deployments have suddenly been broken.",
+        image: "/images/briefings/2026-12-03/post-quantum-transition.svg",
+        imageAlt: "Network devices and encrypted data moving through a staged transition from classical to post-quantum cryptography.",
+        sourceLabel: "NSA official press release, 2 December 2026",
+        sourceUrl: "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+      },
+      {
+        headline: "Microsoft documents an AI-assisted intrusion that spread across an ISP in minutes",
+        category: "Cybersecurity",
+        summary: "Microsoft Threat Intelligence described an intrusion at an unnamed internet service provider in which infrastructure linked to the CyberStrikeAI penetration-testing platform was used during a rapid Linux compromise. Attackers queried subscriber records about seven minutes after the first recovered command and placed PHP web shells on three peer servers within 13 minutes. Microsoft also observed seven other intrusions with similar high-tempo patterns, but could not attribute those cases to the same framework or prove that every step was autonomous.",
+        whyItMatters: "This is directly relevant to Linux administration, network operations and customer-data protection. Monitor web applications spawning shells, restrict database credentials, isolate management and subscriber systems, and centralise endpoint and network logs. Your incident-response playbook should support rapid token rotation and containment of adjacent hosts, not only the first compromised server.",
+        image: "/images/briefings/2026-12-03/ai-assisted-isp-intrusion.svg",
+        imageAlt: "Linux servers in an internet service provider network connected by monitored links, with one compromised host isolated.",
+        sourceLabel: "Microsoft Threat Intelligence, 1 December 2026; coverage updated 2 December",
+        sourceUrl: "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/"
+      },
+      {
+        headline: "HPE fixes 21 vulnerabilities in its on-premises network-management platform",
+        category: "IT Infrastructure",
+        summary: "HPE's 1 December security bulletin HPESBNW05189 addresses 21 vulnerabilities in HPE Networking Central On-Premises 2.5.8.12 and earlier. Two flaws carry CVSS 10.0 ratings and involve hard-coded credentials; other issues include API authentication bypasses, privilege escalation and command injection. HPE says it was not aware of public discussion or exploit code when the bulletin was released. The fix is version 2.5.8.13 or later.",
+        whyItMatters: "A network-management appliance is a high-value control-plane asset: compromise can expose configuration data and potentially affect managed devices. If you operate this product, upgrade promptly, restrict SSH and web/API management to a dedicated management VLAN or firewall policy, and review appliance access and managed-device change records. Do not describe the flaws as actively exploited; HPE had not reported exploitation.",
+        image: "/images/briefings/2026-12-03/hpe-management-plane.svg",
+        imageAlt: "A network-management console controlling switches and routers, protected behind a dedicated management VLAN.",
+        sourceLabel: "HPE bulletin HPESBNW05189, 1 December 2026; technical summary",
+        sourceUrl: "https://support.hpe.com/"
+      },
+      {
+        headline: "Docker patches a sandbox flaw that could redirect AI-agent API credentials",
+        category: "Artificial Intelligence",
+        summary: "Docker Sandboxes 0.55.0 fixes CVE-2026-136998, affecting versions 0.43.0 through 0.54.x. A modified third-party agent kit could reuse a previously approved service binding while changing the destination to which the host-side proxy sent a stored provider credential. The flaw undermined an important assumption in agent isolation: keeping a key outside the sandbox is not enough if the proxy can be tricked into forwarding it elsewhere. No confirmed in-the-wild exploitation was reported in the available advisory.",
+        whyItMatters: "This is highly relevant when testing coding agents and building SaaS automation. Pin trusted agent-kit versions, bind approvals to exact destinations and content rather than a reusable service name, upgrade Docker Sandboxes to 0.55.0 or later, inspect existing approvals, and rotate keys if an untrusted kit may have run. Keep production credentials out of developer sandboxes.",
+        image: "/images/briefings/2026-12-03/agent-sandbox-credentials.svg",
+        imageAlt: "An AI coding agent inside an isolated sandbox with a host credential proxy enforcing an approved destination.",
+        sourceLabel: "Docker official security announcement",
+        sourceUrl: "https://docs.docker.com/security/security-announcements/"
+      },
+      {
+        headline: "Cloudflare monitors network-performance disruption in Dallas–Fort Worth",
+        category: "IT Infrastructure",
+        summary: "Cloudflare's status page reported network-performance issues affecting the Dallas–Fort Worth area on 2 December, beginning at 18:57 UTC. Its update said a fix had been implemented and the company was monitoring results. The incident is regional; the status notice does not establish a global Cloudflare outage.",
+        whyItMatters: "For SaaS services behind a CDN or edge network, regional degradation can affect latency and availability even while the application origin remains healthy. Use synthetic checks from multiple regions, distinguish CDN/network errors from origin failures, and provide retry-safe APIs and an independent status page. Validate customer impact from your own telemetry rather than relying only on a provider-wide status label.",
+        image: "/images/briefings/2026-12-03/regional-edge-network.svg",
+        imageAlt: "A global edge network with a Dallas–Fort Worth point under maintenance while other regions remain connected.",
+        sourceLabel: "Cloudflare official incident history, 2 December 2026",
+        sourceUrl: "https://www.cloudflarestatus.com/history"
+      }
+    ]
+  },
+
 ];
 
 export function getBriefing(date: string) {
