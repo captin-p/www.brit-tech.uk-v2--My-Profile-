@@ -21,6 +21,65 @@ export type TechBriefing = {
 
 export const briefings: TechBriefing[] = [
   {
+    date: "2026-12-04",
+    title: "Daily Tech Briefing — 4 December 2026",
+    description: "Five important developments in cybersecurity, artificial intelligence and IT infrastructure, selected for network engineers, systems administrators and SaaS builders.",
+    takeaway: "Prioritise actively exploited backup-management exposure, patch internet-facing forum software with public exploit details, harden server-side request paths against agentic reconnaissance, and trial AI-assisted network operations only behind explicit policy and operator approval. Begin a cryptographic inventory for the post-quantum transition.",
+    stories: [
+      {
+        headline: "CISA adds an actively exploited Acronis Backup authorization flaw to KEV",
+        category: "Cybersecurity",
+        summary: "CISA added CVE-2026-87887 to its Known Exploited Vulnerabilities catalogue on 3 December. The incorrect-authorization flaw can expose sensitive information in Acronis Backup plugins for cPanel & WHM and the Plesk extension. Affected builds include cPanel/WHM before 1.9.3.1031 and Plesk before 1.8.12.659; the 1.9.4 cPanel branch is also affected and Acronis advises affected users to downgrade to 1.9.3 while applying the stated hotfix.",
+        whyItMatters: "Backup management software holds privileged access to customer systems and recovery data. Check every hosting estate and MSP-managed server, verify exact plugin builds, restrict administration interfaces and review access logs for unexpected reads. CISA's KEV addition is evidence of exploitation, so treat exposed instances as urgent.",
+        image: "/images/briefings/2026-12-04/acronis-backup-authorization.svg",
+        imageAlt: "Original diagram showing a hosting control panel request crossing an authorization boundary to protected backup metadata.",
+        sourceLabel: "Acronis security advisory SEC-12645 and CISA KEV, 3 December 2026",
+        sourceUrl: "https://security-advisory.acronis.com/advisories/SEC-12645",
+      },
+      {
+        headline: "Public exploit details raise urgency for critical vBulletin server patching",
+        category: "Cybersecurity",
+        summary: "On 3 December, security researchers published technical details and a proof of concept for CVE-2026-137330, known as vBulletin2Shell. The insecure PHP deserialization flaw can let an unauthenticated attacker execute operating-system commands on affected self-hosted vBulletin installations. Patch Level 1 fixes were released for the 6.2.2, 6.2.3 and 6.2.4 branches on 19 November; no confirmed exploitation in the wild was reported in the cited disclosure.",
+        whyItMatters: "This is a web-application and Linux/Windows server exposure issue, not just a forum-software problem. Inventory self-hosted community platforms, patch the matching supported branch, temporarily restrict public access if patching is delayed, and inspect web-server logs for suspicious requests. Public proof of concept materially lowers the effort needed to test exposed systems.",
+        image: "/images/briefings/2026-12-04/vbulletin-rce.svg",
+        imageAlt: "Original illustration of a public web request being stopped at a patched forum application and server boundary.",
+        sourceLabel: "Check Point advisory CPAI-2026-19344, 3 December 2026",
+        sourceUrl: "https://advisories.checkpoint.com/defense/advisories/public/2026/cpai-2026-19344.html",
+      },
+      {
+        headline: "Perplexity describes an autonomous AI agent probing cloud credentials at scale",
+        category: "Artificial Intelligence",
+        summary: "Perplexity published an incident analysis describing an LLM-driven agent that probed its infrastructure in late October and early November while seeking credentials that could fund access to cloud AI services. The company reported a peak of about 48,000 requests in 13 minutes across disposable accounts and proxies. Perplexity says its URL validation and authorization controls blocked the probes and that no internal services, customer data or platform secrets were accessed.",
+        whyItMatters: "The case illustrates how agentic tooling can automate reconnaissance and abuse server-side URL fetching, object storage and API paths. For SaaS products, enforce SSRF-resistant outbound URL validation, per-tenant authorization, rate limits and isolated cloud identities. Monitor request velocity and proxy/account rotation rather than relying on a single IP blocklist.",
+        image: "/images/briefings/2026-12-04/autonomous-agent-probing.svg",
+        imageAlt: "Original illustration of an automated AI agent sending high-volume requests toward guarded cloud API and object-storage endpoints.",
+        sourceLabel: "Perplexity security incident analysis, published 3 December 2026",
+        sourceUrl: "https://www.perplexity.ai/ml/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker",
+      },
+      {
+        headline: "HPE brings governed agentic AI closer to enterprise network switches",
+        category: "IT Infrastructure",
+        summary: "HPE announced new self-driving networking capabilities at Discover Barcelona on 3 December. Its Marvis agentic harness coordinates specialized agents and tools, verifies the outcome of network actions and applies policy guardrails and operator approvals. HPE also introduced the CX7300 access switch with locally running small AI models for operational insight, anomaly detection and security actions, alongside expanded on-premises Aruba Central options.",
+        whyItMatters: "This is a concrete example of AI-assisted network operations moving from dashboards toward controlled remediation. Your experience with VLANs, DHCP, DNS, wireless and switching maps directly to the problems these systems target. Evaluate agentic network operations in read-only mode first, then permit narrowly scoped changes with approval, rollback and independent verification.",
+        image: "/images/briefings/2026-12-04/hpe-agentic-network.svg",
+        imageAlt: "Original network diagram showing a managed switch, local AI analysis and a policy-controlled operator approval loop.",
+        sourceLabel: "HPE official press release, 3 December 2026",
+        sourceUrl: "https://www.hpe.com/us/en/newsroom/press-release/2026/12/hpe-accelerates-secure-self-driving-networking-with-new-agentic-ai-and-security-innovations.html",
+      },
+      {
+        headline: "Technology firms and governments accelerate preparation for post-quantum cryptography",
+        category: "Cybersecurity",
+        summary: "On 4 December, reporting described a broad industry response to government guidance urging organisations to adopt NIST post-quantum cryptography standards. Officials stressed that there is no immediate widespread break of everyday encryption. The practical concern is long-term: attackers may collect encrypted data now for possible future decryption, while large organisations need years to inventory and replace cryptographic dependencies.",
+        whyItMatters: "VPNs, TLS, SSH, certificates, device firmware and encrypted backups all depend on cryptographic choices that may need migration. Start an inventory, identify systems that cannot easily change algorithms, ask vendors for PQC roadmaps and design cryptographic agility into new services. Do not disable current encryption or assume a practical attack is imminent.",
+        image: "/images/briefings/2026-12-04/post-quantum-migration.svg",
+        imageAlt: "Original illustration of current encrypted network traffic transitioning through a planned post-quantum cryptography migration.",
+        sourceLabel: "Associated Press report, 4 December 2026",
+        sourceUrl: "https://apnews.com/article/a3b2a091e71e6ab8c166fe07f1cbe0cf",
+      }
+    ],
+  },
+
+  {
     date: "2026-11-25",
     title: "Daily Tech Briefing — 25 November 2026",
     description:
