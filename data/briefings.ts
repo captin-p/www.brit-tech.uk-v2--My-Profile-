@@ -21,6 +21,66 @@ export type TechBriefing = {
 
 export const briefings: TechBriefing[] = [
   {
+    date: "2026-12-05",
+    title: "Daily Tech Briefing — 5 December 2026",
+    description: "Five developments in cybersecurity, AI-enabled attacks, enterprise infrastructure and ransomware policy, selected for network engineers, systems administrators and SaaS builders.",
+    takeaway: "Prioritise actively exploited network-management and file-transfer vulnerabilities, rotate secrets where Azure APIM Classic was in scope, patch Veeam service-provider consoles, and treat AI-enabled data theft as a real application-security risk.",
+    stories: [
+      {
+        headline: "Juniper Session Smart Conductor root command-injection flaw is under active exploitation",
+        category: "Cybersecurity",
+        summary: "Singapore's Cyber Security Agency warned on 4 December that CVE-2026-103406 is being actively exploited. The OS command-injection flaw affects the AutomatedProvisioner service in Juniper Session Smart Conductor and is rated CVSS 9.8. An unauthenticated remote attacker can execute commands with root privileges using a specially crafted Salt minion ID. Affected releases are versions before 7.0.5, before 7.1.7 on the 7.1 branch, and before 7.2.3 on the 7.2 branch.",
+        whyItMatters: "This is a direct network-infrastructure management-plane risk. Identify every Session Smart Conductor deployment, restrict management-plane reachability, and upgrade to the fixed release for its branch immediately. Because exploitation is confirmed, review authentication, configuration changes and unexpected processes; consider the management plane potentially compromised if indicators are found.",
+        image: "/images/briefings/2026-12-05/juniper-session-smart.svg",
+        imageAlt: "Original diagram showing a Juniper network orchestration management plane protected by a patched command-execution boundary.",
+        sourceLabel: "Singapore Cyber Security Agency alert AL-2026-174, 4 December 2026; Juniper JSA112183",
+        sourceUrl: "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-174"
+      },
+      {
+        headline: "Microsoft confirms exploitation of an Azure API Management Classic authorization flaw",
+        category: "Cybersecurity",
+        summary: "CVE-2026-139934 was added to CISA's Known Exploited Vulnerabilities catalogue on 4 December. The critical authorization flaw affected Azure API Management Classic Developer, Basic, Standard and Premium tiers. Microsoft says the platform issue was mitigated on 19 November, but credentials and secrets that may have been exposed are not automatically made safe by that platform fix. APIM v2 and Consumption tiers are not affected.",
+        whyItMatters: "API gateways often hold subscription keys, backend credentials and references to Key Vault secrets. Check Azure Service Health for the affected-instance notification and exposure criteria. For exposed Classic instances, rotate secrets stored in APIM and referenced Key Vault secrets, then investigate downstream services for use of those credentials. This is a reminder to treat API management as a privileged security boundary.",
+        image: "/images/briefings/2026-12-05/azure-apim-secrets.svg",
+        imageAlt: "Original architecture diagram showing Azure API Management, a Key Vault secret store and downstream services with credential rotation.",
+        sourceLabel: "Canadian Centre for Cyber Security advisory AV26-1232, 4 December 2026; Microsoft MSRC CVE-2026-139934",
+        sourceUrl: "https://www.cyber.gc.ca/en/alerts-advisories/microsoft-security-advisory-av26-1232"
+      },
+      {
+        headline: "Authorities report active exploitation of Veeam Service Provider Console vulnerabilities",
+        category: "Cybersecurity",
+        summary: "The Canadian Centre for Cyber Security updated its Veeam advisory on 2 December to say open-source reporting indicates CVE-2026-58072 and CVE-2026-58073 are being exploited in the wild. The affected Service Provider Console versions are those before 9.3.0.35057. Veeam released the fixed 9.3.0.35057 build in August, so this is a case where an available security update has not necessarily been applied across managed estates.",
+        whyItMatters: "Service-provider consoles can administer backup infrastructure across multiple customer environments, making them high-impact targets. Check Veeam Service Provider Console inventory and MSP-managed deployments, upgrade to 9.3.0.35057 or later, and review console authentication and management activity. Confirm the exact affected product and build rather than assuming every Veeam product is covered by the same version rule.",
+        image: "/images/briefings/2026-12-05/veeam-console-security.svg",
+        imageAlt: "Original illustration of a central backup service-provider console managing several customer backup environments behind an access boundary.",
+        sourceLabel: "Canadian Centre for Cyber Security advisory AV26-777, updated 2 December 2026; Veeam KB4893",
+        sourceUrl: "https://www.cyber.gc.ca/en/alerts-advisories/veeam-security-advisory-av26-777"
+      },
+      {
+        headline: "DoorDash says attackers used automated AI tools to access customer contact data",
+        category: "Artificial Intelligence",
+        summary: "DoorDash disclosed that unauthorized actors used automated AI tools to gain access to information about users. The access period identified in the investigation ran from 22 October to 25 November, and the company says it shut down access and patched affected systems. Data involved included names, email addresses, phone numbers and delivery locations; some Dasher activity and referral information was also involved. DoorDash says passwords, full bank details and payment-card data were not accessed. The company has not disclosed the number of affected people.",
+        whyItMatters: "This is a concrete example of AI-enabled automation being used in a real data breach, rather than a theoretical demonstration. For SaaS products, focus on the underlying controls: input validation, least-privilege service identities, tenant isolation, rate limiting, secrets management and rapid patching. If contact data is exposed, prepare for targeted phishing using accurate delivery or account context.",
+        image: "/images/briefings/2026-12-05/doordash-ai-breach.svg",
+        imageAlt: "Original illustration of automated AI-assisted probing reaching a customer-data service protected by authorization and monitoring controls.",
+        sourceLabel: "DoorDash November 2026 security incident notice",
+        sourceUrl: "https://help.doordash.com/en-us/consumers/article/november-2026-security-incident"
+      },
+      {
+        headline: "SolarWinds Serv-U updates address nine critical Linux privilege and file-access flaws",
+        category: "IT Infrastructure",
+        summary: "Singapore's Cyber Security Agency published an alert on 4 December covering nine SolarWinds Serv-U vulnerabilities, each rated CVSS 9.1 on Linux installations. The issues affect Serv-U 2026.3 and earlier and include privilege escalation, access to protected files and paths to root privileges. The agency notes that SolarWinds considers the risk lower on Windows installations. Administrators are advised to update immediately.",
+        whyItMatters: "Serv-U is commonly used for managed file transfer, so a compromise can expose sensitive files and the Linux host running the service. Inventory internet-facing and partner-facing Serv-U servers, upgrade beyond 2026.3 to the vendor's fixed release, review file-transfer and administrator logs, and verify that service accounts have minimal privileges.",
+        image: "/images/briefings/2026-12-05/solarwinds-servu.svg",
+        imageAlt: "Original illustration of a managed file-transfer server with restricted file access and a Linux privilege boundary.",
+        sourceLabel: "Singapore Cyber Security Agency alert AL-2026-175, 4 December 2026; SolarWinds Serv-U 2026.4 release notes",
+        sourceUrl: "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-175"
+      }
+    ]
+  },
+
+
+  {
     date: "2026-11-25",
     title: "Daily Tech Briefing — 25 November 2026",
     description:
