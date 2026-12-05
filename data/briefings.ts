@@ -21,6 +21,66 @@ export type TechBriefing = {
 
 export const briefings: TechBriefing[] = [
   {
+    date: "2026-12-05",
+    title: "Daily Tech Briefing — 5 December 2026",
+    description: "Five developments in cybersecurity, AI-enabled attacks, enterprise infrastructure and ransomware policy, selected for network engineers, systems administrators and SaaS builders.",
+    takeaway: "Prioritise Linux firewall and cloud API management exposure, rotate secrets where Azure APIM Classic was in scope, patch Veeam service-provider consoles, and treat AI-enabled data theft as a real application-security risk. UK operators should also prepare for tighter ransomware reporting and payment rules as legislation develops.",
+    stories: [
+      {
+        headline: "Critical Linux Netfilter flaw can let crafted IPv6 traffic bypass stateful firewall rules",
+        category: "Cybersecurity",
+        summary: "Red Hat disclosed CVE-2026-139281, a critical flaw in Linux kernel Netfilter connection tracking. Carefully constructed IPv6 fragments with long extension-header chains can trigger an offset truncation during reassembly, causing conntrack to classify traffic differently from the local network stack. A remote unauthenticated attacker may therefore get traffic through stateful firewall rules that were intended to block it. Red Hat published a critical kernel advisory on 3 December.",
+        whyItMatters: "This is directly relevant to Linux gateways, firewalls, virtualisation hosts and cloud instances. Inventory kernels on internet-facing and boundary systems, apply the vendor kernel update and reboot where required. Do not blindly disable IPv6: Red Hat notes that this removes all IPv6 connectivity and should only be used where IPv6 is not needed. Validate firewall behaviour with both IPv4 and IPv6 tests.",
+        image: "/images/briefings/2026-12-05/linux-netfilter-ipv6.svg",
+        imageAlt: "Original diagram showing IPv6 fragments passing through Linux Netfilter connection tracking and a firewall policy boundary.",
+        sourceLabel: "Red Hat CVE-2026-139281 advisory and RHSA-2026:107921, 3 December 2026",
+        sourceUrl: "https://access.redhat.com/security/cve/cve-2026-139281"
+      },
+      {
+        headline: "Microsoft confirms exploitation of an Azure API Management Classic authorization flaw",
+        category: "Cybersecurity",
+        summary: "CVE-2026-139934 was added to CISA's Known Exploited Vulnerabilities catalogue on 4 December. The critical authorization flaw affected Azure API Management Classic Developer, Basic, Standard and Premium tiers. Microsoft says the platform issue was mitigated on 19 November, but credentials and secrets that may have been exposed are not automatically made safe by that platform fix. APIM v2 and Consumption tiers are not affected.",
+        whyItMatters: "API gateways often hold subscription keys, backend credentials and references to Key Vault secrets. Check Azure Service Health for the affected-instance notification and exposure criteria. For exposed Classic instances, rotate secrets stored in APIM and referenced Key Vault secrets, then investigate downstream services for use of those credentials. This is a reminder to treat API management as a privileged security boundary.",
+        image: "/images/briefings/2026-12-05/azure-apim-secrets.svg",
+        imageAlt: "Original architecture diagram showing Azure API Management, a Key Vault secret store and downstream services with credential rotation.",
+        sourceLabel: "Canadian Centre for Cyber Security advisory AV26-1232, 4 December 2026; Microsoft MSRC CVE-2026-139934",
+        sourceUrl: "https://www.cyber.gc.ca/en/alerts-advisories/microsoft-security-advisory-av26-1232"
+      },
+      {
+        headline: "Authorities report active exploitation of Veeam Service Provider Console vulnerabilities",
+        category: "Cybersecurity",
+        summary: "The Canadian Centre for Cyber Security updated its Veeam advisory on 2 December to say open-source reporting indicates CVE-2026-58072 and CVE-2026-58073 are being exploited in the wild. The affected Service Provider Console versions are those before 9.3.0.35057. Veeam released the fixed 9.3.0.35057 build in August, so this is a case where an available security update has not necessarily been applied across managed estates.",
+        whyItMatters: "Service-provider consoles can administer backup infrastructure across multiple customer environments, making them high-impact targets. Check Veeam Service Provider Console inventory and MSP-managed deployments, upgrade to 9.3.0.35057 or later, and review console authentication and management activity. Confirm the exact affected product and build rather than assuming every Veeam product is covered by the same version rule.",
+        image: "/images/briefings/2026-12-05/veeam-console-security.svg",
+        imageAlt: "Original illustration of a central backup service-provider console managing several customer backup environments behind an access boundary.",
+        sourceLabel: "Canadian Centre for Cyber Security advisory AV26-777, updated 2 December 2026; Veeam KB4893",
+        sourceUrl: "https://www.cyber.gc.ca/en/alerts-advisories/veeam-security-advisory-av26-777"
+      },
+      {
+        headline: "DoorDash says attackers used automated AI tools to access customer contact data",
+        category: "Artificial Intelligence",
+        summary: "DoorDash disclosed that unauthorized actors used automated AI tools to gain access to information about users. The access period identified in the investigation ran from 22 October to 25 November, and the company says it shut down access and patched affected systems. Data involved included names, email addresses, phone numbers and delivery locations; some Dasher activity and referral information was also involved. DoorDash says passwords, full bank details and payment-card data were not accessed. The company has not disclosed the number of affected people.",
+        whyItMatters: "This is a concrete example of AI-enabled automation being used in a real data breach, rather than a theoretical demonstration. For SaaS products, focus on the underlying controls: input validation, least-privilege service identities, tenant isolation, rate limiting, secrets management and rapid patching. If contact data is exposed, prepare for targeted phishing using accurate delivery or account context.",
+        image: "/images/briefings/2026-12-05/doordash-ai-breach.svg",
+        imageAlt: "Original illustration of automated AI-assisted probing reaching a customer-data service protected by authorization and monitoring controls.",
+        sourceLabel: "DoorDash November 2026 security incident notice",
+        sourceUrl: "https://help.doordash.com/en-us/consumers/article/november-2026-security-incident"
+      },
+      {
+        headline: "UK plans ransomware payment restrictions for public bodies and critical infrastructure",
+        category: "IT Infrastructure",
+        summary: "On 3 December, the UK Security Minister announced plans for a targeted ban on ransomware payments by public-sector bodies and operators of critical national infrastructure. The government also intends to require medium and large organisations to report ransomware incidents within 72 hours of discovery, with a further report after 28 days. The measures are proposals to be taken forward through legislation, not a ban already in force.",
+        whyItMatters: "This affects incident-response planning for suppliers and operators serving UK public services and critical infrastructure. Technical teams should make sure backup restoration, crisis communications, legal escalation, evidence preservation and regulator/law-enforcement notification are part of the playbook. For service providers, clarify customer responsibilities and contract clauses before an incident occurs.",
+        image: "/images/briefings/2026-12-05/uk-ransomware-policy.svg",
+        imageAlt: "Original illustration of a ransomware incident response process linking public services, critical infrastructure, reporting and recovery.",
+        sourceLabel: "UK Parliament written statement HCWS533, 3 December 2026",
+        sourceUrl: "https://questions-statements.parliament.uk/written-statements/detail/2026-12-03/hcws533"
+      }
+    ]
+  },
+
+
+  {
     date: "2026-11-25",
     title: "Daily Tech Briefing — 25 November 2026",
     description:
