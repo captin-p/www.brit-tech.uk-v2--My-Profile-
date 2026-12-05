@@ -24,17 +24,17 @@ export const briefings: TechBriefing[] = [
     date: "2026-12-05",
     title: "Daily Tech Briefing — 5 December 2026",
     description: "Five developments in cybersecurity, AI-enabled attacks, enterprise infrastructure and ransomware policy, selected for network engineers, systems administrators and SaaS builders.",
-    takeaway: "Prioritise Linux firewall and cloud API management exposure, rotate secrets where Azure APIM Classic was in scope, patch Veeam service-provider consoles, and treat AI-enabled data theft as a real application-security risk. UK operators should also prepare for tighter ransomware reporting and payment rules as legislation develops.",
+    takeaway: "Prioritise actively exploited network-management and file-transfer vulnerabilities, rotate secrets where Azure APIM Classic was in scope, patch Veeam service-provider consoles, and treat AI-enabled data theft as a real application-security risk.",
     stories: [
       {
-        headline: "Critical Linux Netfilter flaw can let crafted IPv6 traffic bypass stateful firewall rules",
+        headline: "Juniper Session Smart Conductor root command-injection flaw is under active exploitation",
         category: "Cybersecurity",
-        summary: "Red Hat disclosed CVE-2026-139281, a critical flaw in Linux kernel Netfilter connection tracking. Carefully constructed IPv6 fragments with long extension-header chains can trigger an offset truncation during reassembly, causing conntrack to classify traffic differently from the local network stack. A remote unauthenticated attacker may therefore get traffic through stateful firewall rules that were intended to block it. Red Hat published a critical kernel advisory on 3 December.",
-        whyItMatters: "This is directly relevant to Linux gateways, firewalls, virtualisation hosts and cloud instances. Inventory kernels on internet-facing and boundary systems, apply the vendor kernel update and reboot where required. Do not blindly disable IPv6: Red Hat notes that this removes all IPv6 connectivity and should only be used where IPv6 is not needed. Validate firewall behaviour with both IPv4 and IPv6 tests.",
-        image: "/images/briefings/2026-12-05/linux-netfilter-ipv6.svg",
-        imageAlt: "Original diagram showing IPv6 fragments passing through Linux Netfilter connection tracking and a firewall policy boundary.",
-        sourceLabel: "Red Hat CVE-2026-139281 advisory and RHSA-2026:107921, 3 December 2026",
-        sourceUrl: "https://access.redhat.com/security/cve/cve-2026-139281"
+        summary: "Singapore's Cyber Security Agency warned on 4 December that CVE-2026-103406 is being actively exploited. The OS command-injection flaw affects the AutomatedProvisioner service in Juniper Session Smart Conductor and is rated CVSS 9.8. An unauthenticated remote attacker can execute commands with root privileges using a specially crafted Salt minion ID. Affected releases are versions before 7.0.5, before 7.1.7 on the 7.1 branch, and before 7.2.3 on the 7.2 branch.",
+        whyItMatters: "This is a direct network-infrastructure management-plane risk. Identify every Session Smart Conductor deployment, restrict management-plane reachability, and upgrade to the fixed release for its branch immediately. Because exploitation is confirmed, review authentication, configuration changes and unexpected processes; consider the management plane potentially compromised if indicators are found.",
+        image: "/images/briefings/2026-12-05/juniper-session-smart.svg",
+        imageAlt: "Original diagram showing a Juniper network orchestration management plane protected by a patched command-execution boundary.",
+        sourceLabel: "Singapore Cyber Security Agency alert AL-2026-174, 4 December 2026; Juniper JSA112183",
+        sourceUrl: "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-174"
       },
       {
         headline: "Microsoft confirms exploitation of an Azure API Management Classic authorization flaw",
@@ -67,14 +67,14 @@ export const briefings: TechBriefing[] = [
         sourceUrl: "https://help.doordash.com/en-us/consumers/article/november-2026-security-incident"
       },
       {
-        headline: "UK plans ransomware payment restrictions for public bodies and critical infrastructure",
+        headline: "SolarWinds Serv-U updates address nine critical Linux privilege and file-access flaws",
         category: "IT Infrastructure",
-        summary: "On 3 December, the UK Security Minister announced plans for a targeted ban on ransomware payments by public-sector bodies and operators of critical national infrastructure. The government also intends to require medium and large organisations to report ransomware incidents within 72 hours of discovery, with a further report after 28 days. The measures are proposals to be taken forward through legislation, not a ban already in force.",
-        whyItMatters: "This affects incident-response planning for suppliers and operators serving UK public services and critical infrastructure. Technical teams should make sure backup restoration, crisis communications, legal escalation, evidence preservation and regulator/law-enforcement notification are part of the playbook. For service providers, clarify customer responsibilities and contract clauses before an incident occurs.",
-        image: "/images/briefings/2026-12-05/uk-ransomware-policy.svg",
-        imageAlt: "Original illustration of a ransomware incident response process linking public services, critical infrastructure, reporting and recovery.",
-        sourceLabel: "UK Parliament written statement HCWS533, 3 December 2026",
-        sourceUrl: "https://questions-statements.parliament.uk/written-statements/detail/2026-12-03/hcws533"
+        summary: "Singapore's Cyber Security Agency published an alert on 4 December covering nine SolarWinds Serv-U vulnerabilities, each rated CVSS 9.1 on Linux installations. The issues affect Serv-U 2026.3 and earlier and include privilege escalation, access to protected files and paths to root privileges. The agency notes that SolarWinds considers the risk lower on Windows installations. Administrators are advised to update immediately.",
+        whyItMatters: "Serv-U is commonly used for managed file transfer, so a compromise can expose sensitive files and the Linux host running the service. Inventory internet-facing and partner-facing Serv-U servers, upgrade beyond 2026.3 to the vendor's fixed release, review file-transfer and administrator logs, and verify that service accounts have minimal privileges.",
+        image: "/images/briefings/2026-12-05/solarwinds-servu.svg",
+        imageAlt: "Original illustration of a managed file-transfer server with restricted file access and a Linux privilege boundary.",
+        sourceLabel: "Singapore Cyber Security Agency alert AL-2026-175, 4 December 2026; SolarWinds Serv-U 2026.4 release notes",
+        sourceUrl: "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-175"
       }
     ]
   },
