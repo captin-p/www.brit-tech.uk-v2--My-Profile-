@@ -4255,6 +4255,65 @@ export const briefings: TechBriefing[] = [
       },
     ],
   },
+
+  {
+    date: "2026-12-07",
+    title: "Daily Tech Briefing — 7 December 2026",
+    description: "Five security, AI and infrastructure developments, prioritising 6 December incidents and the latest material AI-security disclosures.",
+    takeaway: "Treat cryptographic agility and least-privilege agent access as design requirements. Today, also check regional object-storage health, authentication delivery and transactional email dependencies before diagnosing application failures.",
+    stories: [
+      {
+        headline: "OpenAI and Anthropic say advanced models found weaknesses in some internet cryptography",
+        category: "Cybersecurity",
+        summary: "In a joint statement published 5 December, the companies said researchers independently found weaknesses in mathematical problems used by some existing cryptographic systems while testing unreleased models. They reported the findings to the US government. They stressed that the findings do not affect NIST's post-quantum standards and are not an immediate threat to the public.",
+        whyItMatters: "For VPN, TLS, SSH, certificates and long-lived backups, start a cryptographic inventory: algorithms, key sizes, certificate lifetimes, libraries and vendor dependencies. Plan crypto agility and migration using standardized NIST post-quantum algorithms; do not replace production cryptography with experimental schemes.",
+        image: "/images/briefings/2026-12-07/crypto-agility.svg",
+        imageAlt: "Illustration of VPN, TLS and SSH connections passing through a cryptographic inventory gateway toward post-quantum-ready services.",
+        sourceLabel: "OpenAI and Anthropic joint statement, 5 December 2026",
+        sourceUrl: "https://openai.com/index/joint-statement-recent-advances-cryptography/"
+      },
+      {
+        headline: "Cloudflare reports a short regional R2 storage error incident in Tel Aviv",
+        category: "IT Infrastructure",
+        summary: "Cloudflare's status reporting records elevated R2 errors in its Tel Aviv region on 6 December. The provider marked the incident resolved after a short disruption. The report describes a regional object-storage issue, not a global Cloudflare outage.",
+        whyItMatters: "If your SaaS stores uploads, documents or backups in object storage, a regional error can look like an application bug. Monitor storage operations independently, surface retries and failed uploads, test idempotent retry logic and keep recovery copies outside the affected region.",
+        image: "/images/briefings/2026-12-07/object-storage-resilience.svg",
+        imageAlt: "Illustration of object storage replicated across three regions while one region experiences a temporary service fault.",
+        sourceLabel: "Cloudflare Status, 6 December 2026",
+        sourceUrl: "https://www.cloudflarestatus.com/history"
+      },
+      {
+        headline: "OpenAI reports delayed ChatGPT sign-in verification affecting some users",
+        category: "IT Infrastructure",
+        summary: "OpenAI's status history records a 6 December incident in which push notifications for multi-factor authentication were delayed or failed to arrive for some ChatGPT users. The company reported that the affected services returned to normal.",
+        whyItMatters: "Authentication is an availability dependency, not only a security control. For your applications, provide monitored delivery paths, recovery codes or alternate factors, clear user-facing status, and avoid making SMS or push the only recovery route. Track MFA delivery latency separately from login API health.",
+        image: "/images/briefings/2026-12-07/authentication-delivery.svg",
+        imageAlt: "Illustration of a sign-in flow with delayed push verification and an alternate secure recovery path.",
+        sourceLabel: "OpenAI Status History, 6 December 2026",
+        sourceUrl: "https://status.openai.com/history"
+      },
+      {
+        headline: "Twilio resolves an incident that blocked some account-related emails",
+        category: "IT Infrastructure",
+        summary: "Twilio's 6 December incident affected account-related email delivery, including password resets, signup confirmations and user invitations. Twilio said it monitored a fix and confirmed the service had returned to normal.",
+        whyItMatters: "Transactional email is part of your identity and onboarding control plane. For SaaS products, queue critical messages, monitor provider acceptance and downstream delivery, implement bounded retries and provide a safe resend flow. Never treat a successful API response as proof that a user received a password-reset message.",
+        image: "/images/briefings/2026-12-07/transactional-email.svg",
+        imageAlt: "Illustration of signup and password-reset messages flowing through a monitored transactional email queue.",
+        sourceLabel: "Twilio Status, 6 December 2026",
+        sourceUrl: "https://status.twilio.com/"
+      },
+      {
+        headline: "Mixpanel details its response to a third-party software security incident",
+        category: "Cybersecurity",
+        summary: "Mixpanel's security update, published in the 4–5 December period, describes exploitation of a vulnerability in third-party open-source software used by its web application. The company says it patched the issue, blocked access, signed users out, rotated credentials, revoked connected OAuth applications and changed export/query API authentication. Its investigation and customer notifications were ongoing.",
+        whyItMatters: "This is a useful SaaS supply-chain case study. Inventory dependencies and embedded scripts, isolate upload processing, scope OAuth grants, use service identities for exports, and make credential rotation routine. Check the vendor's direct notice rather than assuming every customer was affected.",
+        image: "/images/briefings/2026-12-07/saas-supply-chain.svg",
+        imageAlt: "Illustration of a SaaS application isolating a vulnerable third-party component while revoking OAuth grants and rotating API credentials.",
+        sourceLabel: "Mixpanel Trust Center security updates, 4–5 December 2026",
+        sourceUrl: "https://trust.mixpanel.com/updates"
+      }
+    ]
+  },
 ];
 
 export function getBriefing(date: string) {
