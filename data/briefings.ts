@@ -4313,8 +4313,7 @@ export const briefings: TechBriefing[] = [
         sourceUrl: "https://trust.mixpanel.com/updates"
       }
     ]
-  },,
-
+  },
   {
     date: "2026-12-08",
     title: "Daily Tech Briefing — 8 December 2026",
