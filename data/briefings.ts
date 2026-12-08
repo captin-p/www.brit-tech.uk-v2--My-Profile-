@@ -4313,7 +4313,67 @@ export const briefings: TechBriefing[] = [
         sourceUrl: "https://trust.mixpanel.com/updates"
       }
     ]
+  },,
+
+  {
+    date: "2026-12-08",
+    title: "Daily Tech Briefing — 8 December 2026",
+    description: "Five developments from 7 December across endpoint security, Exchange infrastructure, AI governance, secure networking and European cloud resilience.",
+    takeaway: "Patch remote-access software immediately, verify Exchange OWA emergency mitigations, and design AI controls around identity, network boundaries and auditability. For cloud connectivity, monitor provider interconnects from the same region as your users.",
+    stories: [
+      {
+        headline: "TeamViewer fixes a critical client vulnerability chain that could enable network code execution",
+        category: "Cybersecurity",
+        summary: "TeamViewer published security bulletin TV-2026-1017 on 7 December for CVE-2026-125690, a vulnerability chain rated CVSS 10.0. Successful exploitation could allow network-based code execution on affected clients. TeamViewer says it has no indication of exploitation at publication and is withholding technical details while users update. Fixed desktop client releases include 15.84.7 for Windows, Linux and macOS, with separate fixed builds for older supported branches.",
+        whyItMatters: "Remote-support software is a privileged access path into endpoints and servers. Inventory TeamViewer Full Client, Host and QuickSupport across managed devices, update to the vendor's fixed build, and temporarily stop affected services if you cannot patch immediately. Review remote-session logs and enforce allow-listed support identities, MFA and approval for unattended access.",
+        image: "/images/briefings/2026-12-08/teamviewer-client-security.svg",
+        imageAlt: "Illustration of a remote-support client receiving a security update before accepting a network connection.",
+        sourceLabel: "TeamViewer Security Bulletin TV-2026-1017, 7 December 2026",
+        sourceUrl: "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/"
+      },
+      {
+        headline: "CERT-EU warns of an exploited zero-day in on-premises Exchange Outlook Web Access",
+        category: "Cybersecurity",
+        summary: "CERT-EU published advisory 2026-023 on 7 December for CVE-2026-145693, a CVSS 9.3 cross-site scripting flaw in Outlook Web Access. A specially crafted email can trigger script execution in a user's browser context when opened under specified conditions. Microsoft has not yet released a permanent security update; its emergency mitigation uses Content Security Policy. Exchange Server Subscription Edition is affected, as are unsupported Exchange 2016 and 2019 installations. Exchange Online is not affected.",
+        whyItMatters: "This is a high-priority issue for Windows and messaging administrators. Verify that the Exchange Emergency Mitigation service is enabled and mitigation M2.1.0 is applied and not blocked. The mitigation does not protect Internet Explorer or Edge IE mode, so block those OWA access paths. Plan migration away from unsupported Exchange 2016/2019 and apply Microsoft's permanent update when available.",
+        image: "/images/briefings/2026-12-08/exchange-owa-zero-day.svg",
+        imageAlt: "Illustration of an Exchange Outlook Web Access server protected by an emergency content security policy mitigation.",
+        sourceLabel: "CERT-EU Security Advisory 2026-023, 7 December 2026",
+        sourceUrl: "https://cert.europa.eu/publications/security-advisories/2026-023/"
+      },
+      {
+        headline: "European Central Bank reviews banks' plans for cyber risks from frontier AI models",
+        category: "Artificial Intelligence",
+        summary: "The ECB said on 7 December that it is reviewing cybersecurity action plans requested from supervised banks in July. The plans assess vulnerabilities to cyber threats posed by frontier AI models. The ECB intends to share findings and good practices across the banking sector so institutions can strengthen resilience to shared risks.",
+        whyItMatters: "This signals that frontier-model cyber risk is becoming a governance and operational-resilience issue, not just an AI research topic. For SaaS products, document where models can reach, separate agent identities from user identities, scope tool permissions, log actions outside the agent's control and require human approval for sensitive changes. Build an incident plan for AI-enabled abuse and model-provider outages.",
+        image: "/images/briefings/2026-12-08/ecb-frontier-ai-cyber-risk.svg",
+        imageAlt: "Illustration of financial institutions sharing AI cyber-risk assessments through a supervisory resilience framework.",
+        sourceLabel: "Reuters report on ECB supervisory review, 7 December 2026",
+        sourceUrl: "https://www.reuters.com/business/finance/ecb-reviewing-banks-plans-tackle-cyber-threats-frontier-ai-models-2026-12-07/"
+      },
+      {
+        headline: "Fortinet expands SASE capabilities for post-quantum protection and AI visibility",
+        category: "IT Infrastructure",
+        summary: "In a 7 December update, Fortinet described new Unified SASE capabilities covering post-quantum cryptography, visibility into generative-AI application use, IPv6 connectivity and network management. The changes build on FortiSASE application connectors and AI-assisted operations, aiming to simplify secure access for distributed users and cloud-hosted applications. These are vendor-announced capabilities; availability and platform support should be checked before planning deployment.",
+        whyItMatters: "This connects network engineering with the security skills you are developing. Study how SASE combines identity-aware access, traffic inspection, policy enforcement and telemetry across branches and cloud environments. For any product evaluation, verify supported PQC algorithms, IPv6 behaviour, logging export, failover, licensing and interoperability rather than relying on feature claims alone.",
+        image: "/images/briefings/2026-12-08/fortinet-sase-pqc.svg",
+        imageAlt: "Illustration of branch users connecting through a SASE security edge to private cloud applications with post-quantum protection.",
+        sourceLabel: "Fortinet Unified SASE update, 7 December 2026",
+        sourceUrl: "https://www.fortinet.com/blog/unified-sase/fortinet-expands-unified-sase-for-secure-ai-adoption-and-network-modernization"
+      },
+      {
+        headline: "Cloudflare reports performance problems on a subset of its Paris network interconnects",
+        category: "IT Infrastructure",
+        summary: "Cloudflare reported performance issues affecting a subset of its Network Interconnects in Paris on 7 December. The provider said it implemented a fix and marked the incident resolved at 18:07 UTC. This was a limited interconnect-performance incident, not a global Cloudflare outage; Cloudflare did not publish a root cause in the status history available at the time of this briefing.",
+        whyItMatters: "This is geographically relevant to services and users in the Paris region. A provider's global status can remain green while a specific interconnect path is degraded. Monitor from the same region as customers, track latency and packet loss by path, compare ISP and cloud-provider telemetry, and maintain a tested alternate route for critical services.",
+        image: "/images/briefings/2026-12-08/paris-network-interconnect.svg",
+        imageAlt: "Illustration of Paris data-centre interconnect paths with one degraded route and traffic shifted to an alternate path.",
+        sourceLabel: "Cloudflare Status History, 7 December 2026",
+        sourceUrl: "https://www.cloudflarestatus.com/history?service=Network"
+      }
+    ]
   },
+
 ];
 
 export function getBriefing(date: string) {
