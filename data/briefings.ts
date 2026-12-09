@@ -21,6 +21,65 @@ export type TechBriefing = {
 
 export const briefings: TechBriefing[] = [
   {
+    date: "2026-12-09",
+    title: "Daily Tech Briefing — 9 December 2026",
+    description: "Five verified developments from 8 December in cybersecurity, artificial intelligence and IT infrastructure, selected for network engineers, systems administrators, cybersecurity learners and SaaS builders.",
+    takeaway: "Prioritise the Exchange mitigation and December security updates, pin infrastructure-as-code dependencies while HashiCorp completes its CI investigation, patch Apereo CAS, and update Malcolm network-monitoring deployments. The common thread is protecting identity, build pipelines and management systems as carefully as production workloads.",
+    stories: [
+      {
+        headline: "Microsoft's December security release includes a major Windows and PowerShell servicing round",
+        category: "Cybersecurity",
+        summary: "Microsoft published its December 8 security updates. Its Windows 11 cumulative releases include security fixes and continue the staged Secure Boot certificate transition. A separate hotpatch-only PowerShell update strengthens module loading, PowerShellGet, remoting and WMI-related components. Review the Security Update Guide for the full product-by-product vulnerability list rather than treating the headline vulnerability count as a single patch.",
+        whyItMatters: "This is directly relevant to Windows Server and endpoint administration. Check WSUS or Intune deployment rings, confirm hotpatch eligibility and prerequisites, validate constrained PowerShell remoting, and track Secure Boot certificate readiness. Test management scripts against the updated remoting behavior before broad rollout.",
+        image: "/images/briefings/2026-12-09/microsoft-patch-tuesday.svg",
+        imageAlt: "Original illustration of a Windows security update dashboard with a protected server and PowerShell terminal.",
+        sourceLabel: "Microsoft Security Update Guide and December 8 release notes",
+        sourceUrl: "https://www.microsoft.com/en-us/msrc/blog/2026/12/202612-security-update"
+      },
+      {
+        headline: "HashiCorp continues investigating suspicious activity in its CI build systems",
+        category: "Cybersecurity",
+        summary: "HashiCorp updated bulletin HCSEC-2026-64 on December 8 after detecting potentially malicious CI activity on December 5. The company says its review found no evidence that the published releases examined, including Vault binaries and release-signing activity reviewed so far, were compromised. Its broader investigation and credential assessment continue; it advises users to review logs, pin Terraform dependencies, use official registries and temporarily avoid automated upgrades.",
+        whyItMatters: "Terraform and provider packages can change the infrastructure your pipelines deploy. Pin versions in .terraform.lock.hcl, pause unattended upgrades in CI, verify package provenance and retain build logs. This is a practical supply-chain security lesson for any SaaS team relying on third-party actions, build runners and release credentials.",
+        image: "/images/briefings/2026-12-09/hashicorp-ci-security.svg",
+        imageAlt: "Original illustration of a software build pipeline isolated behind credential and release-signing checks.",
+        sourceLabel: "HashiCorp security bulletin HCSEC-2026-64, updated 8 December",
+        sourceUrl: "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-8-2026/78844"
+      },
+      {
+        headline: "CrowdStrike documents an LLM-assisted campaign against Apereo CAS single sign-on",
+        category: "Artificial Intelligence",
+        summary: "CrowdStrike reported on December 7 that an unknown operator used LLM-assisted workflows across three Apereo CAS compromises observed in October. The operator adapted commands across environments and, in one case, stole TOTP seeds, Kerberos keytabs and SAML and OAuth/JWT signing material. Apereo said on December 8 that the likely initial vulnerability had already been patched in CAS 7.3.8.3 on September 8, before the incidents described.",
+        whyItMatters: "An identity provider is a high-value control plane: compromise can undermine MFA and federated access across many services. Verify CAS versions, hunt for persistence and suspicious service-account activity, rotate exposed MFA seeds and signing material where compromise is suspected, and monitor lateral movement. For your SaaS work, keep agent permissions constrained and treat SSO signing keys as critical secrets.",
+        image: "/images/briefings/2026-12-09/ai-assisted-apereo-cas.svg",
+        imageAlt: "Original illustration of an AI-assisted attacker probing an identity gateway while MFA and signing keys are protected.",
+        sourceLabel: "CrowdStrike threat research, 7 December; Apereo response, 8 December",
+        sourceUrl: "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/"
+      },
+      {
+        headline: "CISA publishes a multi-vulnerability advisory for its Malcolm network-monitoring platform",
+        category: "Cybersecurity",
+        summary: "CISA published advisory ICSA-26-342-02 on December 8 for Malcolm versions through 26.10.0. It lists ten vulnerabilities with potential impacts including data access or modification, authentication bypass, fabricated indicators, information disclosure and script execution. The advisory identifies Malcolm 26.11.0 as the fixed release.",
+        whyItMatters: "Malcolm is used for network traffic analysis and security monitoring, so compromise of the monitoring platform can undermine incident visibility and trust in evidence. If you operate it, upgrade to 26.11.0, restrict access to its interfaces, isolate it from user networks and validate alert and capture integrity after patching.",
+        image: "/images/briefings/2026-12-09/cisa-malcolm-advisory.svg",
+        imageAlt: "Original illustration of network traffic flowing through a monitoring sensor into a secured analytics console.",
+        sourceLabel: "CISA ICS Advisory ICSA-26-342-02, 8 December 2026",
+        sourceUrl: "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-02"
+      },
+      {
+        headline: "Microsoft's Exchange OWA zero-day remains a priority for on-premises mail administrators",
+        category: "IT Infrastructure",
+        summary: "CVE-2026-145693 was added to CISA's Known Exploited Vulnerabilities catalogue on December 7. The cross-site scripting flaw affects Outlook on the web in on-premises Exchange; a crafted email can execute script in a user's OWA session when opened. At the time of the advisory, administrators were directed to Microsoft's emergency mitigation while a permanent update was not yet available. Exchange Online is not affected.",
+        whyItMatters: "This combines email, IIS, browser-session and identity risk. If you support on-premises Exchange, confirm the Exchange Emergency Mitigation Service has applied Microsoft's mitigation, review OWA exposure and logs, and follow Microsoft and CISA updates. Do not assume a perimeter firewall alone protects authenticated browser sessions.",
+        image: "/images/briefings/2026-12-09/exchange-owa-zero-day.svg",
+        imageAlt: "Original illustration of an on-premises Exchange server protecting an Outlook web session from a malicious message.",
+        sourceLabel: "CISA Known Exploited Vulnerabilities and CERT-EU advisory",
+        sourceUrl: "https://cert.europa.eu/publications/security-advisories/2026-023/"
+      }
+    ]
+  },
+
+  {
     date: "2026-11-25",
     title: "Daily Tech Briefing — 25 November 2026",
     description:
