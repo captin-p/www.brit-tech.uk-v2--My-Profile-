@@ -67,14 +67,14 @@ export const briefings: TechBriefing[] = [
         sourceUrl: "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-02"
       },
       {
-        headline: "Microsoft's Exchange OWA zero-day remains a priority for on-premises mail administrators",
-        category: "IT Infrastructure",
-        summary: "CVE-2026-145693 was added to CISA's Known Exploited Vulnerabilities catalogue on December 7. The cross-site scripting flaw affects Outlook on the web in on-premises Exchange; a crafted email can execute script in a user's OWA session when opened. At the time of the advisory, administrators were directed to Microsoft's emergency mitigation while a permanent update was not yet available. Exchange Online is not affected.",
-        whyItMatters: "This combines email, IIS, browser-session and identity risk. If you support on-premises Exchange, confirm the Exchange Emergency Mitigation Service has applied Microsoft's mitigation, review OWA exposure and logs, and follow Microsoft and CISA updates. Do not assume a perimeter firewall alone protects authenticated browser sessions.",
-        image: "/images/briefings/2026-12-09/exchange-owa-zero-day.svg",
-        imageAlt: "Original illustration of an on-premises Exchange server protecting an Outlook web session from a malicious message.",
-        sourceLabel: "CISA Known Exploited Vulnerabilities and CERT-EU advisory",
-        sourceUrl: "https://cert.europa.eu/publications/security-advisories/2026-023/"
+        headline: "Fortra revokes Cobalt Strike licences after an AI-described security incident",
+        category: "Cybersecurity",
+        summary: "Fortra said an incident it described as AI-driven led it to take the Cobalt Strike download service offline and revoke all current licence keys. It is issuing version 4.13.1 with replacement licences and has also temporarily disabled some externally facing services. The investigation is ongoing; Fortra says it has no evidence customer information or download packages were compromised, but has not explained how AI was involved or how the intrusion began.",
+        whyItMatters: "This is a supply-chain and vendor-resilience lesson for security teams: even trusted security tooling can become unavailable during an incident. If you depend on commercial security tools, maintain verified installers and licence contacts, track vendor service status, preserve approved alternatives for time-critical engagements, and avoid treating the vendor's AI attribution as a confirmed technical explanation.",
+        image: "/images/briefings/2026-12-09/fortra-cobalt-strike-response.svg",
+        imageAlt: "Original illustration of a security vendor isolating its download service, rotating software licences and investigating suspicious activity.",
+        sourceLabel: "Fortra statements reported by Recorded Future News, 8 December 2026",
+        sourceUrl: "https://therecord.media/fortra-revokes-cobalt-strike-licenses-ai-driven-incident"
       }
     ]
   },
