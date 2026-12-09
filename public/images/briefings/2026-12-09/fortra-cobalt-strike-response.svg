@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<title id="title">Fortra incident response and Cobalt Strike licence reset</title>
+<desc id="desc">Original illustration of a security vendor isolating its download service, rotating software licences and investigating suspicious activity.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#111827"/><stop offset="1" stop-color="#263b55"/></linearGradient></defs>
+<rect width="1200" height="675" fill="url(#bg)"/>
+<g fill="none" stroke="#f59e0b" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+<rect x="110" y="170" width="290" height="300" rx="24"/><path d="M170 250h170M170 310h170M170 370h110"/>
+<path d="M450 320h140m-35-35 35 35-35 35"/>
+<rect x="640" y="170" width="450" height="300" rx="24"/><path d="M730 250h270M730 315h220"/>
+<path d="M830 400l55 45 100-120"/>
+</g>
+<circle cx="1030" cy="130" r="42" fill="#f59e0b" opacity=".25"/>
+<text x="600" y="565" fill="#f9fafb" font-family="Arial,sans-serif" font-size="36" text-anchor="middle">ISOLATE · INVESTIGATE · ROTATE</text>
+</svg>

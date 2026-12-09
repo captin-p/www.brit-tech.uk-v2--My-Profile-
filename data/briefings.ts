@@ -21,6 +21,65 @@ export type TechBriefing = {
 
 export const briefings: TechBriefing[] = [
   {
+    date: "2026-12-09",
+    title: "Daily Tech Briefing — 9 December 2026",
+    description: "Five verified developments from 8 December in cybersecurity, artificial intelligence and IT infrastructure, selected for network engineers, systems administrators, cybersecurity learners and SaaS builders.",
+    takeaway: "Prioritise the Exchange mitigation and December security updates, pin infrastructure-as-code dependencies while HashiCorp completes its CI investigation, patch Apereo CAS, and update Malcolm network-monitoring deployments. The common thread is protecting identity, build pipelines and management systems as carefully as production workloads.",
+    stories: [
+      {
+        headline: "Microsoft's December Patch Tuesday updates Windows security and Secure Boot servicing",
+        category: "Cybersecurity",
+        summary: "Microsoft released its December security updates on December 8. Windows 11 cumulative updates include security fixes, additional targeting for the staged Secure Boot certificate transition, and changes to constrained PowerShell remoting endpoints such as Just Enough Administration and WDAC-restricted sessions. Microsoft also lists a fix for SQL Server linked-server connections that could remain open after queries and accumulate over time.",
+        whyItMatters: "This is directly relevant to Windows and systems administration. Deploy through staged WSUS or Intune rings, verify Secure Boot certificate readiness, and regression-test constrained PowerShell remoting scripts because nested pipeline behavior can change. Check the Security Update Guide for the exact fixes applicable to each managed Windows and server product.",
+        image: "/images/briefings/2026-12-09/microsoft-patch-tuesday.svg",
+        imageAlt: "Original illustration of a Windows security update dashboard with a protected server and PowerShell terminal.",
+        sourceLabel: "Microsoft Security Update Guide and December 8 release notes",
+        sourceUrl: "https://www.microsoft.com/en-us/msrc/blog/2026/12/202612-security-update"
+      },
+      {
+        headline: "HashiCorp continues investigating suspicious activity in its CI build systems",
+        category: "Cybersecurity",
+        summary: "HashiCorp updated bulletin HCSEC-2026-64 on December 8 after detecting potentially malicious CI activity on December 5. The company says its review found no evidence that the published releases examined, including Vault binaries and release-signing activity reviewed so far, were compromised. Its broader investigation and credential assessment continue; it advises users to review logs, pin Terraform dependencies, use official registries and temporarily avoid automated upgrades.",
+        whyItMatters: "Terraform and provider packages can change the infrastructure your pipelines deploy. Pin versions in .terraform.lock.hcl, pause unattended upgrades in CI, verify package provenance and retain build logs. This is a practical supply-chain security lesson for any SaaS team relying on third-party actions, build runners and release credentials.",
+        image: "/images/briefings/2026-12-09/hashicorp-ci-security.svg",
+        imageAlt: "Original illustration of a software build pipeline isolated behind credential and release-signing checks.",
+        sourceLabel: "HashiCorp security bulletin HCSEC-2026-64, updated 8 December",
+        sourceUrl: "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-8-2026/78844"
+      },
+      {
+        headline: "CrowdStrike documents an LLM-assisted campaign against Apereo CAS single sign-on",
+        category: "Artificial Intelligence",
+        summary: "CrowdStrike reported on December 7 that an unknown operator used LLM-assisted workflows across three Apereo CAS compromises observed in October. The operator adapted commands across environments and, in one case, stole TOTP seeds, Kerberos keytabs and SAML and OAuth/JWT signing material. Apereo said on December 8 that the likely initial vulnerability had already been patched in CAS 7.3.8.3 on September 8, before the incidents described.",
+        whyItMatters: "An identity provider is a high-value control plane: compromise can undermine MFA and federated access across many services. Verify CAS versions, hunt for persistence and suspicious service-account activity, rotate exposed MFA seeds and signing material where compromise is suspected, and monitor lateral movement. For your SaaS work, keep agent permissions constrained and treat SSO signing keys as critical secrets.",
+        image: "/images/briefings/2026-12-09/ai-assisted-apereo-cas.svg",
+        imageAlt: "Original illustration of an AI-assisted attacker probing an identity gateway while MFA and signing keys are protected.",
+        sourceLabel: "CrowdStrike threat research, 7 December; Apereo response, 8 December",
+        sourceUrl: "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/"
+      },
+      {
+        headline: "CISA publishes a multi-vulnerability advisory for its Malcolm network-monitoring platform",
+        category: "Cybersecurity",
+        summary: "CISA published advisory ICSA-26-342-02 on December 8 for Malcolm versions through 26.10.0. It lists ten vulnerabilities with potential impacts including data access or modification, authentication bypass, fabricated indicators, information disclosure and script execution. The advisory identifies Malcolm 26.11.0 as the fixed release.",
+        whyItMatters: "Malcolm is used for network traffic analysis and security monitoring, so compromise of the monitoring platform can undermine incident visibility and trust in evidence. If you operate it, upgrade to 26.11.0, restrict access to its interfaces, isolate it from user networks and validate alert and capture integrity after patching.",
+        image: "/images/briefings/2026-12-09/cisa-malcolm-advisory.svg",
+        imageAlt: "Original illustration of network traffic flowing through a monitoring sensor into a secured analytics console.",
+        sourceLabel: "CISA ICS Advisory ICSA-26-342-02, 8 December 2026",
+        sourceUrl: "https://www.cisa.gov/news-events/ics-advisories/icsa-26-342-02"
+      },
+      {
+        headline: "Fortra revokes Cobalt Strike licences after an AI-described security incident",
+        category: "Cybersecurity",
+        summary: "Fortra said an incident it described as AI-driven led it to take the Cobalt Strike download service offline and revoke all current licence keys. It is issuing version 4.13.1 with replacement licences and has also temporarily disabled some externally facing services. The investigation is ongoing; Fortra says it has no evidence customer information or download packages were compromised, but has not explained how AI was involved or how the intrusion began.",
+        whyItMatters: "This is a supply-chain and vendor-resilience lesson for security teams: even trusted security tooling can become unavailable during an incident. If you depend on commercial security tools, maintain verified installers and licence contacts, track vendor service status, preserve approved alternatives for time-critical engagements, and avoid treating the vendor's AI attribution as a confirmed technical explanation.",
+        image: "/images/briefings/2026-12-09/fortra-cobalt-strike-response.svg",
+        imageAlt: "Original illustration of a security vendor isolating its download service, rotating software licences and investigating suspicious activity.",
+        sourceLabel: "Fortra statements reported by Recorded Future News, 8 December 2026",
+        sourceUrl: "https://therecord.media/fortra-revokes-cobalt-strike-licenses-ai-driven-incident"
+      }
+    ]
+  },
+
+  {
     date: "2026-11-25",
     title: "Daily Tech Briefing — 25 November 2026",
     description:
