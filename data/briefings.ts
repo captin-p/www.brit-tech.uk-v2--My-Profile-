@@ -27,10 +27,10 @@ export const briefings: TechBriefing[] = [
     takeaway: "Prioritise the Exchange mitigation and December security updates, pin infrastructure-as-code dependencies while HashiCorp completes its CI investigation, patch Apereo CAS, and update Malcolm network-monitoring deployments. The common thread is protecting identity, build pipelines and management systems as carefully as production workloads.",
     stories: [
       {
-        headline: "Microsoft's December security release includes a major Windows and PowerShell servicing round",
+        headline: "Microsoft's December Patch Tuesday updates Windows security and Secure Boot servicing",
         category: "Cybersecurity",
-        summary: "Microsoft published its December 8 security updates. Its Windows 11 cumulative releases include security fixes and continue the staged Secure Boot certificate transition. A separate hotpatch-only PowerShell update strengthens module loading, PowerShellGet, remoting and WMI-related components. Review the Security Update Guide for the full product-by-product vulnerability list rather than treating the headline vulnerability count as a single patch.",
-        whyItMatters: "This is directly relevant to Windows Server and endpoint administration. Check WSUS or Intune deployment rings, confirm hotpatch eligibility and prerequisites, validate constrained PowerShell remoting, and track Secure Boot certificate readiness. Test management scripts against the updated remoting behavior before broad rollout.",
+        summary: "Microsoft released its December security updates on December 8. Windows 11 cumulative updates include security fixes, additional targeting for the staged Secure Boot certificate transition, and changes to constrained PowerShell remoting endpoints such as Just Enough Administration and WDAC-restricted sessions. Microsoft also lists a fix for SQL Server linked-server connections that could remain open after queries and accumulate over time.",
+        whyItMatters: "This is directly relevant to Windows and systems administration. Deploy through staged WSUS or Intune rings, verify Secure Boot certificate readiness, and regression-test constrained PowerShell remoting scripts because nested pipeline behavior can change. Check the Security Update Guide for the exact fixes applicable to each managed Windows and server product.",
         image: "/images/briefings/2026-12-09/microsoft-patch-tuesday.svg",
         imageAlt: "Original illustration of a Windows security update dashboard with a protected server and PowerShell terminal.",
         sourceLabel: "Microsoft Security Update Guide and December 8 release notes",
