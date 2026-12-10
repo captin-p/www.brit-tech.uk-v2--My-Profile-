@@ -21,6 +21,64 @@ export type TechBriefing = {
 
 export const briefings: TechBriefing[] = [
   {
+    "date": "2026-12-10",
+    "title": "Daily Tech Briefing — 10 December 2026",
+    "description": "Five important developments reported in the previous 24 hours across cybersecurity, artificial intelligence and IT infrastructure, selected for network engineers, systems administrators, cybersecurity learners and SaaS builders.",
+    "takeaway": "Prioritise the exposed IIS/.NET fixes and CISA KEV assets, then use the Megaport and UK OT incidents to review segmentation, provider blast radius and response plans. The AI-security workforce push reinforces the value of combining network fundamentals, automation and tightly governed AI tools.",
+    "stories": [
+      {
+        "headline": "CERT-EU warns that internet-facing IIS servers face an actively exploited .NET remote-code-execution flaw",
+        "category": "Cybersecurity",
+        "summary": "CERT-EU's 9 December advisory covers CVE-2026-142748 (Nemesis), a critical remote-code-execution flaw in ASP.NET on .NET Framework, and CVE-2026-145705 (iis2bleed), an HTTP.sys information-disclosure issue that can expose web.config contents. After Microsoft's 8 December fixes, a proof of concept appeared and GreyNoise recorded exploitation in the wild. Prioritise exposed IIS servers, patch both .NET and Windows components, investigate for compromise and rotate machine keys or secrets if exposure cannot be ruled out.",
+        "whyItMatters": "This maps directly to Windows Server and web hosting operations. Inventory IIS sites and .NET Framework versions, apply both relevant update layers, inspect web.config access and application logs, and treat leaked machine keys or connection strings as credentials requiring rotation. Patch status alone is not incident clearance.",
+        "image": "/images/briefings/2026-12-10/iis-nemesis.svg",
+        "imageAlt": "Original diagram showing an internet-facing IIS server protected by .NET and Windows security updates, with exposed application secrets isolated.",
+        "sourceLabel": "CERT-EU Security Advisory 2026-024, 9 December 2026",
+        "sourceUrl": "https://www.cert.europa.eu/publications/security-advisories/2026-024/"
+      },
+      {
+        "headline": "CISA adds six actively exploited vulnerabilities to its Known Exploited Vulnerabilities catalog",
+        "category": "Cybersecurity",
+        "summary": "On 9 December, CISA added six vulnerabilities with evidence of active exploitation, spanning the Linux kernel, WhatsApp, Cisco Secure Email Gateway, Microsoft .NET Framework and two F5 products. The list includes CVE-2026-52910, CVE-2026-131530, CVE-2026-142748, CVE-2026-144435 and CVE-2026-145717. The catalog addition is a prioritisation signal: confirm affected products and versions against each vendor advisory rather than assuming every installation is vulnerable.",
+        "whyItMatters": "Your network and systems remit crosses Linux, Cisco, Microsoft and F5 environments. Use the KEV catalog to drive exposure-based patch triage: identify internet-facing assets first, map exact versions, apply vendor fixes or mitigations, and record exceptions with owners and deadlines. Pay particular attention to BIG-IP APM and perimeter email gateways.",
+        "image": "/images/briefings/2026-12-10/cisa-kev.svg",
+        "imageAlt": "Original illustration of a vulnerability-prioritisation dashboard highlighting Linux, Cisco, Microsoft and F5 infrastructure assets.",
+        "sourceLabel": "CISA Known Exploited Vulnerabilities catalog update, 9 December 2026",
+        "sourceUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      },
+      {
+        "headline": "Megaport says five servers were compromised in Latitude.sh cloud-platform incident",
+        "category": "Cybersecurity",
+        "summary": "Megaport said five physical servers were compromised in a security incident involving its Latitude.sh cloud platform, after 20 servers had been accessed. A back-office database containing limited customer information may also have been accessed; affected customers were being notified. Megaport said its core network infrastructure is separate from the affected computing systems and was not impacted. The company was still checking the remaining server estate.",
+        "whyItMatters": "This is a useful cloud-provider incident-response case study. Separate control planes and networks can limit blast radius, but customer data in back-office systems remains sensitive. For your SaaS designs, isolate management and production planes, minimise stored customer data, keep auditable asset inventories, and prepare customer-notification and credential-rotation procedures.",
+        "image": "/images/briefings/2026-12-10/megaport-incident.svg",
+        "imageAlt": "Original illustration separating a cloud provider's compromised compute servers and back-office data from its isolated core network.",
+        "sourceLabel": "Reuters, 9 December 2026",
+        "sourceUrl": "https://www.reuters.com/world/asia-pacific/australias-megaport-says-20-servers-accessed-cybersecurity-incident-2026-12-09/"
+      },
+      {
+        "headline": "UK attributes a July industrial-device cyberattack to Iranian state actors and launches a Cyber Action Plan",
+        "category": "Cybersecurity",
+        "summary": "On 9 December, the UK government said Iranian state actors were highly likely responsible for a July cyberattack on industrial devices worldwide that disrupted a British company. The government launched a Cyber Action Plan alongside the attribution. Public details about the incident remain limited, and reports about a power plant being shut down were not confirmed. The plan signals stronger expectations for public services and critical infrastructure to prepare for and report serious cyber incidents.",
+        "whyItMatters": "Industrial and operational technology environments have different uptime and safety constraints from ordinary IT. Build familiarity with OT/IT segmentation, passive asset discovery, vendor remote-access controls, tested recovery plans and incident reporting. Never apply IT patching assumptions to production control systems without operational validation.",
+        "image": "/images/briefings/2026-12-10/uk-ot-cyber-plan.svg",
+        "imageAlt": "Original illustration of industrial control equipment separated from corporate IT by monitored network security boundaries.",
+        "sourceLabel": "Associated Press, 9 December 2026",
+        "sourceUrl": "https://apnews.com/article/d3736dc2bf531bc01a14fe0e0acd2c47"
+      },
+      {
+        "headline": "US government seeks AI cybersecurity engineers as officials convene critical-infrastructure leaders",
+        "category": "Artificial Intelligence",
+        "summary": "Reuters reported on 9 December that the US Office of Personnel Management is recruiting technology specialists through its Tech Force initiative to help identify vulnerabilities in federal systems and build AI-enabled defences. The administration also convened executives from banking, utilities and other critical-infrastructure sectors to discuss AI-powered cyberattacks and information sharing. This is a policy and workforce response, not evidence that a new specific AI attack occurred that day.",
+        "whyItMatters": "The direction of travel is toward security teams that combine infrastructure engineering, automation and AI evaluation. Strengthen skills in Python and log analysis, threat modelling, secure agent permissions, detection engineering and human-approved remediation. For SaaS products, treat AI security tools as privileged integrations with constrained credentials and auditable actions.",
+        "image": "/images/briefings/2026-12-10/ai-cyber-defence.svg",
+        "imageAlt": "Original illustration of AI-assisted threat analysis supporting human security engineers protecting government and critical infrastructure networks.",
+        "sourceLabel": "Reuters, 9 December 2026",
+        "sourceUrl": "https://www.reuters.com/world/us/trump-meets-with-ai-advisers-corporate-executives-about-ai-powered-hacks-2026-12-09/"
+      }
+    ]
+  },
+  {
     date: "2026-11-25",
     title: "Daily Tech Briefing — 25 November 2026",
     description:
