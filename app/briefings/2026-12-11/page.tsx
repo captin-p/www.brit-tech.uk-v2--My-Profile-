@@ -39,13 +39,13 @@ const stories = [
   },
   {
     category: "IT Infrastructure",
-    headline: "HashiCorp suspends HCP Terraform after confirming unauthorised access",
-    summary: "HashiCorp confirmed unauthorised access within the hosted HCP Terraform environment and suspended the service while investigating. The company says self-managed and on-premises Vault, Terraform, Packer, Boundary, Consul and Nomad are outside the affected environment, and it had not identified evidence that published product releases were compromised. Customers should follow the live incident bulletin for scope and restoration updates.",
-    why: "This is a reminder that hosted infrastructure control planes are high-value assets. If you use HCP Terraform, review organisation activity, protect state access and follow HashiCorp's instructions. Across your own CI/CD, pin providers and modules, minimise runner permissions, protect state files and keep a documented recovery path if a deployment control plane is unavailable.",
-    image: "/images/briefings/2026-12-11/terraform.svg",
-    alt: "Original illustration of an infrastructure-as-code pipeline paused while a cloud control plane is investigated.",
-    source: "HashiCorp security bulletin HCSEC-2026-64, updated 9 December 2026",
-    url: "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844"
+    headline: "DigitalOcean restores Amsterdam AMS3 connectivity after hours of packet loss and timeouts",
+    summary: "DigitalOcean reported a network incident in its Amsterdam AMS3 region on 10 December. From approximately 07:35 to 14:05 UTC, customers using Droplets, Managed Kubernetes, App Platform, Load Balancers, VPC Networking, Managed Databases and Block Storage could experience packet loss, elevated latency and connection timeouts. DigitalOcean confirmed that service had returned to normal after mitigation.",
+    why: "This is a useful regional-network resilience case study. When an Amsterdam region degrades, failures can span compute, Kubernetes, VPC networking and managed databases rather than a single product. For your own services, monitor packet loss and latency from independent probes, separate DNS, compute and database health checks, make retries bounded and idempotent, and document cross-region recovery for critical workloads.",
+    image: "/images/briefings/2026-12-11/digitalocean.svg",
+    alt: "Original illustration of an Amsterdam cloud region with network paths recovering between compute, Kubernetes and managed database services.",
+    source: "DigitalOcean official status incident, 10 December 2026",
+    url: "https://status.digitalocean.com/"
   },
   {
     category: "Artificial Intelligence",
