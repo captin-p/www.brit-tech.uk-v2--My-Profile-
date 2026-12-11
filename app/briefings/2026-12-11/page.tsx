@@ -59,13 +59,13 @@ const stories = [
   },
   {
     category: "Artificial Intelligence",
-    headline: "New research warns that AI safety monitors may fail when an agent's model changes",
-    summary: "A 9 December arXiv preprint, “Monitorability Is Not Portability,” reports that runtime monitors which worked with one model or environment did not reliably transfer to another—even when the replacement model was more capable. In the authors' experiments, direct checks on a small set of labelled examples outperformed more elaborate predictions about whether a monitor would transfer. This is early research, not a settled industry standard.",
-    why: "When you upgrade an AI model, change its tools or alter permissions, do not assume existing guardrails remain effective. Re-run adversarial and labelled acceptance tests, check both whether harmful behavior is detected and whether detection happens early enough to intervene, and retain human approval for high-impact actions in SaaS workflows.",
+    headline: "Anthropic raises its AI misalignment risk assessment and says automated AI R&D risk is now uncertain",
+    summary: "On 10 December, Anthropic updated its August risk report. It raised its assessment of catastrophic risk from model misalignment from very low to low, explaining that its newer internal model is substantially more capable and harder to assess confidently. It also changed its assessment of risk from automated AI research and development from low to uncertain. Anthropic says it has not fully automated AI R&D, but has seen models produce some production-usable improvements end to end. It described additional model-weight security measures and a delay to its next frontier pretraining run while safeguards are improved.",
+    why: "This is a concrete reminder that model capability, weight security and agent autonomy create operational risks—not just model-quality questions. For SaaS builders, keep AI workloads isolated from production credentials, give agents narrow identities, assess model changes before enabling new tools and require human approval for consequential actions. Anthropic's own assessment also shows why independent evaluations and transparent risk reporting matter.",
     image: "/images/briefings/2026-12-11/agent-monitor.svg",
     alt: "Original illustration of an AI agent passing through a safety monitor that is re-tested after a model upgrade.",
-    source: "arXiv:2612.14846, submitted 9 December 2026",
-    url: "https://arxiv.org/abs/2612.14846"
+    source: "Anthropic risk report update, 10 December 2026",
+    url: "https://www.anthropic.com/news/risk-report-updates"
   }
 ];
 
