@@ -10,48 +10,14 @@ const lastModified = new Date("2026-04-16");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
-    {
-      url: siteUrl,
-      lastModified,
-      changeFrequency: "weekly",
-      priority: 1,
-    },
-    {
-      url: `${siteUrl}/profile`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: `${siteUrl}/services`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: `${siteUrl}/graphics`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${siteUrl}/contact`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${siteUrl}/guides`,
-      lastModified: new Date("2026-09-17"),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${siteUrl}/briefings`,
-      lastModified: new Date("2026-11-25"),
-      changeFrequency: "daily",
-      priority: 0.9,
-    },
+    { url: siteUrl, lastModified, changeFrequency: "weekly", priority: 1 },
+    { url: `${siteUrl}/profile`, lastModified, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${siteUrl}/services`, lastModified, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${siteUrl}/graphics`, lastModified, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${siteUrl}/contact`, lastModified, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${siteUrl}/guides`, lastModified: new Date("2026-09-17"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/briefings`, lastModified: new Date("2026-12-11"), changeFrequency: "daily", priority: 0.9 },
+    { url: `${siteUrl}/briefings/2026-12-11`, lastModified: new Date("2026-12-11"), changeFrequency: "never", priority: 0.8 },
   ];
 
   const guidePages: MetadataRoute.Sitemap = [...guides, ...moreGuides].map((guide) => ({
